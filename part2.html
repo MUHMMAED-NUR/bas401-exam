@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار البنى الجبرية (BAS401) — الجزء الثاني</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (compiled) -->
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.isolate{isolation:isolate}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-2{margin-right:.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r-4{border-right-width:4px}.border-t{border-top-width:1px}.border-\[\#059669\]{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-\[\#1e3a8a\]{--tw-border-opacity:1;border-color:rgb(30 58 138/var(--tw-border-opacity,1))}.border-\[\#dc2626\]{--tw-border-opacity:1;border-color:rgb(220 38 38/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-400\/30{border-color:rgba(96,165,250,.3)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-\[\#059669\]{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-\[\#1e3a8a\]{--tw-bg-opacity:1;background-color:rgb(30 58 138/var(--tw-bg-opacity,1))}.bg-\[\#dc2626\]{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.from-\[\#0f172a\]{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,23,42,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-800{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgba(6,95,70,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-slate-800{--tw-gradient-from:#1e293b var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,41,59,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#059669\]{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-\[\#1e3a8a\]{--tw-gradient-to:#1e3a8a var(--tw-gradient-to-position)}.to-\[\#dc2626\]{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-loose{line-height:2}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.text-\[\#059669\]{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-\[\#1e3a8a\]{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-\[\#dc2626\]{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-red-950{--tw-text-opacity:1;color:rgb(69 10 10/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-offset-1{--tw-ring-offset-width:1px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.hover\:bg-blue-900:hover{--tw-bg-opacity:1;background-color:rgb(30 58 138/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:border-\[\#1e3a8a\]:focus{--tw-border-opacity:1;border-color:rgb(30 58 138/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-\[\#1e3a8a\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 138/var(--tw-ring-opacity,1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-10{grid-template-columns:repeat(10,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-4{gap:1rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}</style>
+
+    <!-- KaTeX CSS & JS via jsDelivr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Ensure KaTeX math renders cleanly in LTR inside RTL Arabic sentences */
+        .katex {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-size: 1.08em;
+        }
+        .katex-display {
+            direction: ltr;
+            unicode-bidi: isolate;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.4rem 0;
+        }
+
+        /* Official SVU-style Option Box */
+        .option-card {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-card:hover {
+            border-color: #1e3a8a;
+            background-color: #eff6ff;
+        }
+        .option-card.selected {
+            border-color: #1e3a8a;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+        }
+        .option-card.selected .option-letter {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+        }
+
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Academic Top Header -->
+    <header class="bg-[#0f172a] text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#1e3a8a] border border-blue-400/30 flex items-center justify-center font-extrabold text-lg text-blue-100 shrink-0">
+                    B
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">اختبار البنى الجبرية (BAS401) — الجزء الثاني</h1>
+                    <p class="text-xs sm:text-sm text-slate-300">لطلاب الجامعة الافتراضية السورية (SVU - ITE) • اختبار تدريبي غير رسمي</p>
+                </div>
+            </div>
+            <div class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-full text-slate-200 font-medium">
+                60 سؤالاً • 5 محاور رئيسية
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Exam Toolbar (Visible only during Exam) -->
+    <div id="examToolbar" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Progress & Timer -->
+            <div class="flex items-center gap-4 text-sm font-semibold">
+                <div class="flex items-center gap-1.5 text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1e3a8a]"></span>
+                    <span>المجاب: <span id="answeredCount" class="text-[#1e3a8a] font-bold">0</span> / 60</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200" dir="ltr">
+                    <span id="timerDisplay" class="font-mono font-bold text-sm">90:00</span>
+                    <span class="text-xs text-slate-500">⏱</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="toggleViewBtn" onclick="toggleViewMode()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    عرض جميع الأسئلة
+                </button>
+                <button id="toggleNavBtn" onclick="toggleNavigator()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    فهرس الأسئلة (1-60)
+                </button>
+                <button onclick="requestSubmitExam()" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-[#059669] hover:bg-emerald-700 text-white shadow-sm transition">
+                    إنهاء الاختبار وعرض النتيجة
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar Line -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="progressBarFill" class="h-full bg-[#1e3a8a] transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Collapsible Question Navigator Drawer -->
+    <div id="navigatorPanel" class="hidden bg-slate-50 border-b border-slate-200 shadow-inner">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800">الانتقال السريع بين الأسئلة (1 - 60)</h3>
+                <div class="flex items-center gap-3 text-xs text-slate-600">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#1e3a8a] inline-block"></span> مُجاب</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> غير مُجاب</span>
+                    <button onclick="toggleNavigator()" class="text-slate-500 hover:text-slate-800 font-bold mr-2">✕ إغلاق</button>
+                </div>
+            </div>
+            <div id="navigatorGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="startScreen" class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">الجزء الثاني: أسئلة جديدة كلياً</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اختبار البنى الجبرية — الجزء الثاني</h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        <strong>60 سؤالاً</strong> جديداً تقيس الفهم لا الحفظ، <strong>بدون أي تلميحات</strong> أثناء الحل. بعد الإنهاء تظهر علامتك مع حل مفصّل لكل سؤال وتنبيه إلى الأخطاء الشائعة.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Syllabus Coverage -->
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 mb-3">المحاور المشمولة في الاختبار (مع استثناء تابع الجزء الصحيح المحذوف):</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">1.</span> جبر المنطق والمجموعات والعلاقات (13 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">2.</span> التطبيقات: التباين والغمر والتركيب (14 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">3.</span> الأعداد الطبيعية وطرائق العد (6 أسئلة)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">4.</span> الزمر والتباديل والتشاكلات الزمرية (15 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 sm:col-span-2">
+                                <span class="font-bold text-[#1e3a8a]">5.</span> الحلقات، قابلية القسمة، إقليدس، بيزو، والحقول (12 سؤالاً)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Settings -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h3 class="text-sm font-bold text-slate-800">إعدادات الاختبار:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="shuffleToggle" class="w-4 h-4 rounded text-[#1e3a8a] focus:ring-[#1e3a8a]">
+                                <span class="text-slate-700 font-medium">بعثرة ترتيب الأسئلة عشوائياً</span>
+                            </label>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-slate-700 font-medium">المؤقت:</span>
+                                <select id="timerModeSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-sm text-slate-800 focus:outline-none focus:border-[#1e3a8a]">
+                                    <option value="countdown" selected>مؤقت تنازلي (90 دقيقة)</option>
+                                    <option value="stopwatch">ساعة إيقاف مفتوحة</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Strict Mode Notice -->
+                    <div class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                        <span class="text-base leading-none">⚠️</span>
+                        <p>
+                            <strong>تنبيه:</strong> لن تظهر أي تلميحات أو تصحيح فوري أثناء الحل. بعد الضغط على «إنهاء الاختبار وعرض النتيجة» ستظهر علامتك من 60 مع زر لعرض الحل والشرح الرياضي التفصيلي لجميع الأسئلة.
+                        </p>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button onclick="startExam()" class="w-full py-3.5 px-6 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold text-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                        <span>بدء الاختبار الآن</span>
+                        <span>←</span>
+                    </button>
+                    <p class="text-center text-sm text-slate-600">لم تحل الجزء الأول بعد؟ <a href="index.html" class="font-bold text-[#1e3a8a] underline">افتح الجزء الأول</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. EXAM SCREEN ==================== -->
+        <section id="examScreen" class="hidden space-y-6">
+            <!-- Container for Questions (renders either 1 question or all 60) -->
+            <div id="questionsContainer" class="space-y-6"></div>
+
+            <!-- Pagination Controls (Visible in One-by-One mode) -->
+            <div id="paginationControls" class="flex items-center justify-between gap-4 pt-2">
+                <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    → السؤال السابق
+                </button>
+                <span id="pageIndicator" class="text-sm font-bold text-slate-600">سؤال 1 من 60</span>
+                <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    السؤال التالي ←
+                </button>
+            </div>
+
+            <!-- Bottom Submit Button (Visible in All-Questions mode) -->
+            <div id="allModeSubmitWrap" class="hidden pt-4 text-center">
+                <button onclick="requestSubmitExam()" class="px-8 py-3.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-lg shadow-md transition">
+                    إنهاء الاختبار وعرض النتيجة النهائية
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULTS SCREEN ==================== -->
+        <section id="resultsScreen" class="hidden space-y-8">
+            <!-- Summary Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div id="resultHeaderBanner" class="p-6 sm:p-8 text-white bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] text-center">
+                    <span id="gradeBadge" class="inline-block px-4 py-1 rounded-full text-sm font-bold bg-white/20 mb-3">النتيجة النهائية</span>
+                    <div class="flex items-baseline justify-center gap-2 my-2" dir="ltr">
+                        <span id="scoreValue" class="text-5xl sm:text-6xl font-extrabold">0</span>
+                        <span class="text-2xl text-blue-200 font-bold">/ 60</span>
+                    </div>
+                    <p id="percentageText" class="text-xl font-bold text-blue-100">0%</p>
+                    <p id="timeSpentText" class="text-xs sm:text-sm text-blue-200 mt-2"></p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div id="statCorrect" class="text-2xl font-extrabold text-[#059669]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-emerald-800">إجابة صحيحة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+                            <div id="statWrong" class="text-2xl font-extrabold text-[#dc2626]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-red-800">إجابة خاطئة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                            <div id="statSkipped" class="text-2xl font-extrabold text-slate-700">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600">غير مجابة</div>
+                        </div>
+                    </div>
+
+                    <!-- Chapter Breakdown -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-3">تحليل الأداء حسب محاور المقرر:</h3>
+                        <div id="chapterBreakdown" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Encouraging Message -->
+                    <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-center text-[#1e3a8a] font-bold text-sm sm:text-base">
+                        بالتوفيق للجميع في امتحان البنى الجبرية (BAS401) — نتمنى لكم أعلى العلامات والنجاح والتفوق الدائم!
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button id="showSolutionsBtn" onclick="revealSolutions()" class="flex-1 py-4 px-6 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg transition">
+                            عرض الحل والشرح التفصيلي لجميع الأسئلة (60 سؤالاً)
+                        </button>
+                        <button onclick="retakeExam()" class="py-4 px-6 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-base transition">
+                            إعادة الاختبار من جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 4. SOLUTIONS & EXPLANATIONS ==================== -->
+            <div id="solutionsSection" class="hidden space-y-5 pt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-lg font-extrabold text-slate-900">الحل والشرح التفصيلي لجميع الأسئلة</h2>
+                    <div class="flex flex-wrap gap-2" id="solutionFilters">
+                        <button onclick="filterSolutions('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white transition">الكل (60)</button>
+                        <button onclick="filterSolutions('wrong')" data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الخاطئة</button>
+                        <button onclick="filterSolutions('correct')" data-filter="correct" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الصحيحة</button>
+                        <button onclick="filterSolutions('skipped')" data-filter="skipped" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">غير المجابة</button>
+                    </div>
+                </div>
+
+                <div id="solutionsContainer" class="space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal (No browser alert/confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">تأكيد إنهاء الاختبار</h3>
+            <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    متابعة الحل
+                </button>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white font-bold text-sm transition">
+                    نعم، إنهاء وعرض النتيجة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Always Visible) -->
+    <footer class="bg-[#0f172a] text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center space-y-2">
+            <p class="text-sm sm:text-base font-semibold text-white">
+                بالتوفيق للجميع في الامتحان — شاركوا هذا الاختبار مع زملائكم لتعم الفائدة 🌟
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 font-mono tracking-wide" dir="ltr">
+                by Muhammed Nur BENNA
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE 60 QUESTIONS DATABASE (BAS401 - SVU)
+        // Part 2: original questions. LaTeX backslashes are JSON-escaped.
+        // =========================================================================
+        const SECTIONS = [
+            { id: 1, name: "القسم الأول: جبر المنطق والمجموعات والعلاقات" },
+            { id: 2, name: "القسم الثاني: التطبيقات (التباين والغمر والتركيب)" },
+            { id: 3, name: "القسم الثالث: الأعداد الطبيعية وطرائق العد" },
+            { id: 4, name: "القسم الرابع: الزمر والتباديل والتشاكلات الزمرية" },
+            { id: 5, name: "القسم الخامس: الحلقات، إقليدس، بيزو، والحقول" }
+        ];
+
+        const QUESTIONS_DATA = [
+ {
+  "id": 1,
+  "section": 1,
+  "text": "نعلم أن العبارتين التاليتين صحيحتان: «إذا عمل الخادم فإن الموقع متاح» و«الموقع غير متاح». ماذا نستنتج بالضرورة؟",
+  "options": [
+   "لا يمكن استنتاج أي شيء عن الخادم",
+   "الخادم يعمل لكن الموقع معطّل",
+   "الخادم لا يعمل",
+   "إذا كان الموقع متاحاً فإن الخادم يعمل"
+  ],
+  "correct": 2,
+  "explanation": "العبارة $P \\Rightarrow Q$ تكافئ $\\neg Q \\Rightarrow \\neg P$. وبما أن $\\neg Q$ صحيحة (الموقع غير متاح) نستنتج $\\neg P$: الخادم لا يعمل.<br><strong>الفخ:<\/strong> عبارة «إذا كان الموقع متاحاً فإن الخادم يعمل» هي العكس $Q \\Rightarrow P$، والعكس لا يُستنتج من الأصل."
+ },
+ {
+  "id": 2,
+  "section": 1,
+  "text": "تنص لائحة على ما يلي: «إذا تجاوز غياب الطالب 3 محاضرات فإنه يُحرم من الامتحان». أيّ الحالات التالية تُثبت أن اللائحة قد خُولفت؟",
+  "options": [
+   "طالب لم يغب أبداً ودخل الامتحان",
+   "طالب غاب 4 محاضرات وحُرم من الامتحان",
+   "طالب غاب 5 محاضرات ودخل الامتحان",
+   "طالب غاب محاضرة واحدة وحُرم من الامتحان"
+  ],
+  "correct": 2,
+  "explanation": "الاستلزام $P \\Rightarrow Q$ خاطئ في حالة واحدة فقط: $P$ صحيحة و $Q$ خاطئة، أي غاب أكثر من 3 ولم يُحرم.<br><strong>الفخ:<\/strong> من غاب محاضرة واحدة وحُرم لم يخالف نص اللائحة، لأن المقدمة $P$ خاطئة فيكون الاستلزام صحيحاً. اللائحة لا تقول إن الغياب هو السبب الوحيد للحرمان."
+ },
+ {
+  "id": 3,
+  "section": 1,
+  "text": "نفي القضية $\\forall \\varepsilon > 0,\\; \\exists n \\in \\mathbb{N} : \\; \\frac{1}{n+1} < \\varepsilon$ هو:",
+  "options": [
+   "$\\exists \\varepsilon > 0,\\; \\forall n \\in \\mathbb{N} : \\; \\frac{1}{n+1} \\ge \\varepsilon$",
+   "$\\exists \\varepsilon \\le 0,\\; \\forall n \\in \\mathbb{N} : \\; \\frac{1}{n+1} \\ge \\varepsilon$",
+   "$\\exists \\varepsilon > 0,\\; \\exists n \\in \\mathbb{N} : \\; \\frac{1}{n+1} \\ge \\varepsilon$",
+   "$\\forall \\varepsilon > 0,\\; \\forall n \\in \\mathbb{N} : \\; \\frac{1}{n+1} > \\varepsilon$"
+  ],
+  "correct": 0,
+  "explanation": "نقلب كل مكمم في مكانه ($\\forall$ تصبح $\\exists$ وبالعكس) ثم ننفي الخاصة الأخيرة: نفي $<$ هو $\\ge$.<br><strong>الفخ:<\/strong> الشرط $\\varepsilon > 0$ يحدد المجموعة التي نختار منها $\\varepsilon$، فلا يُنفى."
+ },
+ {
+  "id": 4,
+  "section": 1,
+  "text": "أيّ القضايا التالية صحيحة في $\\mathbb{Z}$؟",
+  "options": [
+   "$\\forall x \\in \\mathbb{Z},\\; \\exists y \\in \\mathbb{Z} : \\; x + 2y = 5$",
+   "$\\exists y \\in \\mathbb{Z},\\; \\forall x \\in \\mathbb{Z} : \\; x + 2y = 5$",
+   "$\\exists x \\in \\mathbb{Z},\\; \\forall y \\in \\mathbb{Z} : \\; x + 2y = 5$",
+   "$\\forall y \\in \\mathbb{Z},\\; \\exists x \\in \\mathbb{Z} : \\; x + 2y = 5$"
+  ],
+  "correct": 3,
+  "explanation": "مهما كان $y$ نختار $x = 5 - 2y$ وهو عدد صحيح، فالقضية محققة.<br>أما إذا أُعطينا $x$ أولاً فإن $y = \\frac{5-x}{2}$، وهو ليس صحيحاً عندما يكون $x$ زوجياً (مثل $x=0$). والقضيتان اللتان تبدآن بـ $\\exists$ ثم $\\forall$ تطلبان عدداً واحداً يصلح للجميع، وهذا مستحيل."
+ },
+ {
+  "id": 5,
+  "section": 1,
+  "text": "في جدول حقيقة القضية $(p \\to q) \\land (q \\to r)$ ثمانية أسطر. في كم سطر منها تكون القضية صحيحة؟",
+  "options": [
+   "$3$",
+   "$4$",
+   "$6$",
+   "$2$"
+  ],
+  "correct": 1,
+  "explanation": "القضية تمنع الانتقال من صحيح إلى خاطئ في السلسلة $p, q, r$. فالأسطر المقبولة هي: $FFF$ و $FFT$ و $FTT$ و $TTT$، أي $4$ أسطر."
+ },
+ {
+  "id": 6,
+  "section": 1,
+  "text": "في شعبة من 40 طالباً، نجح 25 في الجبر، ونجح 18 في البرمجة، ولم ينجح 7 في أيّ منهما. كم طالباً نجح في مقرر واحد فقط من المقررين؟",
+  "options": [
+   "$15$",
+   "$10$",
+   "$33$",
+   "$23$"
+  ],
+  "correct": 3,
+  "explanation": "عدد من نجح في مقرر على الأقل: $40 - 7 = 33$. ومن نجح في الاثنين: $25 + 18 - 33 = 10$. إذن من نجح في واحد فقط: $\\operatorname{Card}(A \\Delta B) = 33 - 10 = 23$.<br><strong>الفخ:<\/strong> $33$ هو عدد عناصر الاجتماع وليس الفرق التناظري."
+ },
+ {
+  "id": 7,
+  "section": 1,
+  "text": "لتكن $A$ و $B$ مجموعتين تحققان $A \\Delta B = A \\cup B$. عندئذٍ بالضرورة:",
+  "options": [
+   "$B = \\emptyset$",
+   "$A = B$",
+   "$A \\cap B = \\emptyset$",
+   "$A \\subseteq B$"
+  ],
+  "correct": 2,
+  "explanation": "لدينا $A \\Delta B = (A \\cup B) \\setminus (A \\cap B)$. فإذا لم يحذف التقاطع شيئاً من الاجتماع، فهذا يعني أن التقاطع خالٍ.<br>(إذا كان $A = B$ فإن $A \\Delta B = \\emptyset$، ولا يساوي الاجتماع إلا إذا كانتا خاليتين.)"
+ },
+ {
+  "id": 8,
+  "section": 1,
+  "text": "لتكن $A = \\{\\emptyset,\\; 1,\\; \\{1\\}\\}$. أيّ العبارات التالية <u>خاطئة<\/u>؟",
+  "options": [
+   "$\\emptyset \\in A$",
+   "$\\{1\\} \\subseteq A$",
+   "$\\{1\\} \\in A$",
+   "$\\{\\emptyset\\} \\in A$"
+  ],
+  "correct": 3,
+  "explanation": "عناصر $A$ ثلاثة فقط: $\\emptyset$ و $1$ و $\\{1\\}$. المجموعة $\\{\\emptyset\\}$ ليست واحداً منها، فالعبارة $\\{\\emptyset\\} \\in A$ خاطئة (والصحيح أن $\\{\\emptyset\\} \\subseteq A$).<br>أما $\\{1\\}$ فهي عنصر في $A$، وهي أيضاً جزء منها لأن $1 \\in A$."
+ },
+ {
+  "id": 9,
+  "section": 1,
+  "text": "نعرّف على $\\mathbb{Z}$ علاقة التكافؤ $x \\, R \\, y \\iff x^2 \\equiv y^2 \\pmod 5$. إن صف تكافؤ العدد $2$ هو:",
+  "options": [
+   "$\\{n \\in \\mathbb{Z} : n \\equiv 4 \\pmod 5\\}$",
+   "$\\{n \\in \\mathbb{Z} : n \\equiv 2 \\text{ أو } n \\equiv 3 \\pmod 5\\}$",
+   "$\\{n \\in \\mathbb{Z} : n \\equiv 2 \\pmod 5\\}$",
+   "الإجابات الثلاث الأخرى خاطئة"
+  ],
+  "correct": 1,
+  "explanation": "نبحث عن كل $n$ يحقق $n^2 \\equiv 4 \\pmod 5$. نجرّب البواقي: $0^2=0,\\; 1^2=1,\\; 2^2=4,\\; 3^2=9\\equiv 4,\\; 4^2=16 \\equiv 1$. إذن البواقي المطلوبة هي $2$ و $3$.<br><strong>الفخ:<\/strong> العلاقة تقارن المربعات، فالصف أوسع من صف التوافق المعتاد."
+ },
+ {
+  "id": 10,
+  "section": 1,
+  "text": "في علاقة التوافق بقياس $7$ على $\\mathbb{Z}$، كم عدداً من المجموعة $\\{1, 2, \\dots, 100\\}$ ينتمي إلى صف التكافؤ $[3]$؟",
+  "options": [
+   "$13$",
+   "$15$",
+   "$14$",
+   "$33$"
+  ],
+  "correct": 2,
+  "explanation": "الأعداد هي $3, 10, 17, \\dots, 94$ (التالي $101$ خارج المجموعة). عددها $\\frac{94 - 3}{7} + 1 = 13 + 1 = 14$.<br><strong>الفخ:<\/strong> نسيان إضافة $1$ عند عدّ حدود المتتالية."
+ },
+ {
+  "id": 11,
+  "section": 1,
+  "text": "على المجموعة $E = \\{1,2,3,4\\}$ نعرّف علاقة بيانها يضم كل الأزواج $(x,x)$ إضافةً إلى الأزواج $(1,2),(2,1),(2,3),(3,2)$ فقط. هذه العلاقة:",
+  "options": [
+   "انعكاسية ومتعدية وليست تناظرية",
+   "انعكاسية وتناظرية وليست متعدية",
+   "علاقة ترتيب جزئي",
+   "علاقة تكافؤ"
+  ],
+  "correct": 1,
+  "explanation": "كل $(x,x)$ موجود فهي انعكاسية، وكل زوج موجود مع مقلوبه فهي تناظرية. لكن $(1,2)$ و $(2,3)$ موجودان بينما $(1,3)$ غير موجود، فهي ليست متعدية، وبالتالي ليست علاقة تكافؤ."
+ },
+ {
+  "id": 12,
+  "section": 1,
+  "text": "نزوّد المجموعة $A = \\{2, 3, 4, 6, 8, 12\\}$ بعلاقة «يقسم». أيّ العبارات التالية صحيحة؟",
+  "options": [
+   "$12$ هو أكبر عنصر في $A$",
+   "للمجموعة $A$ عنصر أعظمي وحيد هو $12$",
+   "للمجموعة $A$ أصغر عنصر هو $2$",
+   "للمجموعة $A$ عنصران أعظميان هما $8$ و $12$، وليس لها أكبر عنصر"
+  ],
+  "correct": 3,
+  "explanation": "العددان $8$ و $12$ لا يقسم أيّ منهما عنصراً آخر في $A$، فكلاهما أعظمي. ولأن $8 \\nmid 12$ لا يوجد أكبر عنصر. وكذلك $2 \\nmid 3$ فلا يوجد أصغر عنصر.<br><strong>الفخ:<\/strong> «أكبر عنصر» يجب أن يُقارَن مع الجميع، أما «الأعظمي» فيكفي ألا يوجد ما هو أكبر منه."
+ },
+ {
+  "id": 13,
+  "section": 1,
+  "text": "لتكن $R$ علاقة تكافؤ على $E = \\{1,2,3,4,5\\}$ لها صفّا تكافؤ فقط: $\\{1,2\\}$ و $\\{3,4,5\\}$. كم زوجاً $(x,y) \\in E^2$ يحقق $x \\, R \\, y$؟",
+  "options": [
+   "$13$",
+   "$25$",
+   "$5$",
+   "$6$"
+  ],
+  "correct": 0,
+  "explanation": "كل عنصرين من الصف نفسه مرتبطان، بما في ذلك العنصر مع نفسه. الصف الأول يعطي $2 \\times 2 = 4$ أزواج، والثاني $3 \\times 3 = 9$ أزواج، والمجموع $13$."
+ },
+ {
+  "id": 14,
+  "section": 2,
+  "text": "ليكن التطبيق $f : \\mathbb{Z} \\to \\mathbb{Z}$ المعرّف بـ $f(n) = n + (-1)^n$. عندئذٍ $f$:",
+  "options": [
+   "متباين وغير غامر",
+   "غير متباين وغير غامر",
+   "غامر وغير متباين",
+   "تقابل، وتقابله العكسي هو $f$ نفسه"
+  ],
+  "correct": 3,
+  "explanation": "إذا كان $n$ زوجياً فإن $f(n) = n+1$، وإذا كان فردياً فإن $f(n) = n-1$. أي أن $f$ يبدّل بين $0$ و $1$، وبين $2$ و $3$، وهكذا. ومنه $f(f(n)) = n$ لكل $n$، فهو تقابل ومعكوسه نفسه."
+ },
+ {
+  "id": 15,
+  "section": 2,
+  "text": "ليكن التطبيق $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = x^3 - x$. عندئذٍ $f$:",
+  "options": [
+   "غامر وغير متباين",
+   "تقابل",
+   "غير متباين وغير غامر",
+   "متباين وغير غامر"
+  ],
+  "correct": 0,
+  "explanation": "$f(0) = f(1) = f(-1) = 0$ فهو غير متباين. وهو مستمر ويسعى إلى $-\\infty$ و $+\\infty$ عند الطرفين، فيأخذ كل القيم الحقيقية، إذن هو غامر.<br><strong>الفخ:<\/strong> $x^3$ وحده تقابل، لكن طرح $x$ يُفقده التباين."
+ },
+ {
+  "id": 16,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\setminus \\{2\\} \\to F$ المعرّف بـ $f(x) = \\dfrac{3x+1}{x-2}$. ما المستقر $F$ الذي يجعل $f$ تقابلاً؟",
+  "options": [
+   "$\\mathbb{R} \\setminus \\{3\\}$",
+   "$\\mathbb{R}$",
+   "$\\mathbb{R} \\setminus \\{-\\frac{1}{3}\\}$",
+   "$\\mathbb{R} \\setminus \\{2\\}$"
+  ],
+  "correct": 0,
+  "explanation": "نضع $y = \\frac{3x+1}{x-2}$ فيكون $y(x-2) = 3x+1$، أي $x(y-3) = 2y+1$. إذا $y \\neq 3$ يوجد حل وحيد $x = \\frac{2y+1}{y-3}$ (وهو لا يساوي $2$ أبداً). وإذا $y = 3$ نحصل على $0 = 7$ وهذا مستحيل. فالقيمة الوحيدة الناقصة هي $3$."
+ },
+ {
+  "id": 17,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = ax + |x|$ حيث $a \\in \\mathbb{R}$. يكون $f$ تقابلاً إذا وفقط إذا كان:",
+  "options": [
+   "$|a| < 1$",
+   "$|a| > 1$",
+   "$a \\ge 1$",
+   "$a \\neq 0$"
+  ],
+  "correct": 1,
+  "explanation": "من أجل $x \\ge 0$ يكون $f(x) = (a+1)x$، ومن أجل $x \\lt 0$ يكون $f(x) = (a-1)x$. ليكون تقابلاً يجب أن يكون للميلين $a+1$ و $a-1$ الإشارة نفسها ودون أن ينعدم أحدهما: إما $a > 1$ أو $a \\lt -1$، أي $|a| > 1$.<br><strong>الفخ:<\/strong> عند $a = 1$ يكون $f(x) = 0$ لكل $x \\lt 0$، فهو غير متباين."
+ },
+ {
+  "id": 18,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = x^2 - 4x$. إن الصورة المباشرة $f([1,5])$ هي:",
+  "options": [
+   "$[-3, 5]$",
+   "$[0, 5]$",
+   "$[-4, -3]$",
+   "الإجابات الثلاث الأخرى خاطئة"
+  ],
+  "correct": 3,
+  "explanation": "نكتب $f(x) = (x-2)^2 - 4$. أصغر قيمة عند $x = 2 \\in [1,5]$ وهي $-4$، وأكبر قيمة عند الطرف $x = 5$ وهي $5$. إذن $f([1,5]) = [-4, 5]$، وهي غير موجودة بين الخيارات الثلاثة.<br><strong>الفخ:<\/strong> حساب الصورة عند الطرفين فقط يعطي $[-3, 5]$ وهو خطأ، لأن التابع ليس مطرداً على هذا المجال."
+ },
+ {
+  "id": 19,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = |x - 3|$. إن الصورة العكسية $f^{-1}([-2, 1])$ تساوي:",
+  "options": [
+   "$[1, 4]$",
+   "$[2, 4]$",
+   "$[3, 4]$",
+   "$\\emptyset$"
+  ],
+  "correct": 1,
+  "explanation": "نبحث عن كل $x$ يحقق $-2 \\le |x-3| \\le 1$. الشرط الأول محقق دائماً لأن القيمة المطلقة غير سالبة، ويبقى $|x-3| \\le 1$ أي $2 \\le x \\le 4$.<br><strong>الفخ:<\/strong> وجود قيم سالبة في $Y$ لا يجعل الصورة العكسية خالية؛ تلك القيم فقط ليس لها سوابق."
+ },
+ {
+  "id": 20,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{Z} \\to \\mathbb{Z}$ المعرّف بـ $f(n) = n^2 - 6n$. إن الصورة العكسية $f^{-1}(\\{-8, 1\\})$ تساوي:",
+  "options": [
+   "$\\{2, 4, 6\\}$",
+   "$\\{16, -5\\}$",
+   "$\\emptyset$",
+   "$\\{2, 4\\}$"
+  ],
+  "correct": 3,
+  "explanation": "$n^2 - 6n = -8 \\iff (n-2)(n-4) = 0$ فنحصل على $2$ و $4$. أما $n^2 - 6n = 1 \\iff (n-3)^2 = 10$ فلا حل لها في $\\mathbb{Z}$.<br><strong>الفخ:<\/strong> $f^{-1}$ تعني البحث عن السوابق. حساب $f(-8)$ أو $f(1) = -5$ هو صورة مباشرة وليس عكسية."
+ },
+ {
+  "id": 21,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = x^2$، ولتكن $X = [-1, 3]$. إن $f^{-1}(f(X))$ تساوي:",
+  "options": [
+   "$[-1, 3]$",
+   "$[1, 9]$",
+   "$[0, 9]$",
+   "$[-3, 3]$"
+  ],
+  "correct": 3,
+  "explanation": "أولاً $f(X) = [0, 9]$. ثانياً نبحث عن كل $x$ يحقق $0 \\le x^2 \\le 9$، أي $x \\in [-3, 3]$. نلاحظ أن $X \\subset f^{-1}(f(X))$ دون مساواة، لأن $f$ غير متباين."
+ },
+ {
+  "id": 22,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{R} \\to \\mathbb{R}$ المعرّف بـ $f(x) = x^2 + 1$، ولتكن $Y = [-5, 5]$. إن $f(f^{-1}(Y))$ تساوي:",
+  "options": [
+   "$[1, 5]$",
+   "$[-5, 5]$",
+   "$[-2, 2]$",
+   "$[0, 5]$"
+  ],
+  "correct": 0,
+  "explanation": "$f^{-1}(Y)$ هي كل $x$ يحقق $x^2 + 1 \\le 5$، أي $[-2, 2]$. ثم $f([-2, 2]) = [1, 5]$. وعموماً $f(f^{-1}(Y)) = Y \\cap f(\\mathbb{R})$، وهنا $f(\\mathbb{R}) = [1, +\\infty[$.<br><strong>الفخ:<\/strong> المساواة $f(f^{-1}(Y)) = Y$ لكل $Y$ تحتاج أن يكون $f$ غامراً، وهو ليس كذلك."
+ },
+ {
+  "id": 23,
+  "section": 2,
+  "text": "ليكن $f(x) = 2x + 1$ على $\\mathbb{R}$. إذا كان $(g \\circ f)(x) = 4x^2 + 4x + 3$ لكل $x$، فإن $g(x)$ يساوي:",
+  "options": [
+   "$x^2 + 3$",
+   "$(2x+1)^2 + 2$",
+   "$2x^2 + 1$",
+   "$x^2 + 2$"
+  ],
+  "correct": 3,
+  "explanation": "نكتب $4x^2 + 4x + 3 = (2x+1)^2 + 2 = f(x)^2 + 2$. إذن $g(t) = t^2 + 2$.<br><strong>الفخ:<\/strong> $(2x+1)^2 + 2$ هو $g(f(x))$ نفسه وليس $g(x)$."
+ },
+ {
+  "id": 24,
+  "section": 2,
+  "text": "على $E = \\{1,2,3,4\\}$ نعرّف $f$ بالقيم $f(1)=2,\\; f(2)=4,\\; f(3)=1,\\; f(4)=3$ ونعرّف $g$ بالقيم $g(1)=3,\\; g(2)=3,\\; g(3)=4,\\; g(4)=1$. إن $(g \\circ f)^{-1}(\\{3\\})$ تساوي:",
+  "options": [
+   "$\\{1, 2\\}$",
+   "$\\{3\\}$",
+   "$\\{4\\}$",
+   "$\\{1, 3\\}$"
+  ],
+  "correct": 3,
+  "explanation": "نحسب $g(f(x))$: $g(f(1)) = g(2) = 3$، $g(f(2)) = g(4) = 1$، $g(f(3)) = g(1) = 3$، $g(f(4)) = g(3) = 4$. إذن العناصر التي صورتها $3$ هي $1$ و $3$.<br><strong>الفخ:<\/strong> $\\{1,2\\}$ هي $g^{-1}(\\{3\\})$ فقط، ونحتاج بعدها إلى الرجوع خطوة أخرى عبر $f$."
+ },
+ {
+  "id": 25,
+  "section": 2,
+  "text": "أيّ التطبيقات التالية من $\\mathbb{R}^2$ إلى $\\mathbb{R}^2$ تطبيق خطي؟",
+  "options": [
+   "$f(x, y) = (|x|,\\; y)$",
+   "$f(x, y) = (x + 1,\\; y)$",
+   "$f(x, y) = (2x - y,\\; 3y)$",
+   "$f(x, y) = (xy,\\; x)$"
+  ],
+  "correct": 2,
+  "explanation": "التطبيق الخطي يحقق $f(u+v) = f(u) + f(v)$ و $f(\\lambda u) = \\lambda f(u)$. التطبيق $(2x-y, 3y)$ يحقق ذلك.<br>أما $(x+1, y)$ فصورة $(0,0)$ فيه ليست $(0,0)$. و $(xy, x)$ يعطي $f(2u)$ مركبتها الأولى $4xy$ بدل $2xy$. و $(|x|, y)$ يفشل عند الضرب بـ $\\lambda = -1$."
+ },
+ {
+  "id": 26,
+  "section": 2,
+  "text": "ليكن $f : \\mathbb{Z}^2 \\to \\mathbb{Z}^2$ المعرّف بـ $f(x, y) = (x + y,\\; x - y)$. عندئذٍ $f$:",
+  "options": [
+   "غامر وغير متباين",
+   "متباين وغير غامر",
+   "تقابل",
+   "غير متباين وغير غامر"
+  ],
+  "correct": 1,
+  "explanation": "إذا أُعطينا $(a, b)$ فإن $x = \\frac{a+b}{2}$ و $y = \\frac{a-b}{2}$، وهو حل وحيد، إذن $f$ متباين. لكن هذا الحل ليس صحيحاً دائماً: الثنائية $(1, 0)$ تعطي $x = \\frac{1}{2}$، فليس لها سابقة في $\\mathbb{Z}^2$.<br><strong>الفخ:<\/strong> الصيغة نفسها على $\\mathbb{R}^2$ تقابل. انتبه دائماً إلى المنطلق والمستقر."
+ },
+ {
+  "id": 27,
+  "section": 2,
+  "text": "ليكن $f : A \\to B$ و $g : B \\to A$ تطبيقين يحققان $g \\circ f = I_A$ (التطبيق المطابق على $A$). ما الذي نستنتجه بالضرورة؟",
+  "options": [
+   "$f$ متباين و $g$ غامر",
+   "$f$ غامر و $g$ متباين",
+   "$f \\circ g = I_B$",
+   "$f$ و $g$ تقابلان"
+  ],
+  "correct": 0,
+  "explanation": "التطبيق المطابق تقابل، فـ $g \\circ f$ متباين ومنه $f$ متباين، و $g \\circ f$ غامر ومنه $g$ غامر.<br>ولا يلزم أكثر من ذلك: مثلاً $f(n) = n+1$ على $\\mathbb{N}$ مع $g(0) = 0$ و $g(n) = n-1$ لكل $n \\ge 1$ يحققان $g \\circ f = I$، ومع ذلك $f$ غير غامر."
+ },
+ {
+  "id": 28,
+  "section": 3,
+  "text": "كم رمزاً مؤلفاً من 4 أرقام مختلفة (من $0$ إلى $9$) يمكن تشكيله بشرط ألا يبدأ الرمز بالرقم $0$؟",
+  "options": [
+   "$3024$",
+   "$9000$",
+   "$4536$",
+   "$5040$"
+  ],
+  "correct": 2,
+  "explanation": "الخانة الأولى: $9$ خيارات (دون الصفر). الثانية: $9$ خيارات (يعود الصفر ونحذف الرقم المستعمل). الثالثة: $8$، والرابعة: $7$. المجموع $9 \\times 9 \\times 8 \\times 7 = 4536$.<br><strong>الفخ:<\/strong> $A_{10}^4 = 5040$ يتجاهل شرط الصفر."
+ },
+ {
+  "id": 29,
+  "section": 3,
+  "text": "كم تقابلاً $f$ من $\\{1,2,3,4,5\\}$ إلى نفسها يحقق $f(1) \\neq 1$؟",
+  "options": [
+   "$119$",
+   "$96$",
+   "$24$",
+   "$100$"
+  ],
+  "correct": 1,
+  "explanation": "عدد التقابلات الكلي $5! = 120$، وعدد التي تحقق $f(1) = 1$ هو $4! = 24$. إذن المطلوب $120 - 24 = 96$. (أو مباشرة: $4$ خيارات لـ $f(1)$ ثم $4!$ للبقية.)"
+ },
+ {
+  "id": 30,
+  "section": 3,
+  "text": "من بين 5 مهندسين و 4 مهندسات نختار لجنة من 4 أشخاص تضم مهندسة واحدة على الأقل. عدد اللجان الممكنة:",
+  "options": [
+   "$224$",
+   "$126$",
+   "$40$",
+   "الإجابات الثلاث الأخرى خاطئة"
+  ],
+  "correct": 3,
+  "explanation": "نحسب المتمم: كل اللجان $C_9^4 = 126$، واللجان التي لا تضم أي مهندسة $C_5^4 = 5$. إذن المطلوب $126 - 5 = 121$، وهو غير موجود بين الخيارات الثلاثة.<br><strong>الفخ:<\/strong> الطريقة «نختار مهندسة ثم نكمل بأي 3 أشخاص» تعطي $4 \\times C_8^3 = 224$، وهي تعدّ اللجنة نفسها أكثر من مرة. أما $40$ فهو عدد اللجان بمهندسة واحدة بالضبط."
+ },
+ {
+  "id": 31,
+  "section": 3,
+  "text": "في منشور $(2 + x)^5$، أمثال $x^3$ تساوي:",
+  "options": [
+   "$20$",
+   "$10$",
+   "$40$",
+   "$80$"
+  ],
+  "correct": 2,
+  "explanation": "الحد الذي يحوي $x^3$ هو $C_5^3 \\cdot 2^{5-3} \\cdot x^3 = 10 \\times 4 \\, x^3 = 40x^3$.<br><strong>الفخ:<\/strong> $C_5^3 = 10$ وحدها تنسى أمثال $2^2$."
+ },
+ {
+  "id": 32,
+  "section": 3,
+  "text": "قيمة المجموع $\\displaystyle\\sum_{k=0}^{6} C_6^k \\, (-3)^k$ هي:",
+  "options": [
+   "$64$",
+   "$0$",
+   "$4096$",
+   "$-64$"
+  ],
+  "correct": 0,
+  "explanation": "من دستور ثنائي الحد: $\\sum_{k=0}^{6} C_6^k \\, 1^{6-k} (-3)^k = (1 - 3)^6 = (-2)^6 = 64$.<br>الأس زوجي فالناتج موجب، والقيمة $4096 = 4^6$ تنتج إذا أهملنا إشارة $-3$."
+ },
+ {
+  "id": 33,
+  "section": 3,
+  "text": "كتب طالب: «لتكن $P(n)$ الخاصة $n = n + 1$. نفرض صحة $P(n)$، أي $n = n+1$، ونضيف $1$ للطرفين فنجد $n+1 = n+2$، أي أن $P(n+1)$ صحيحة. إذن $P(n)$ صحيحة لكل $n \\in \\mathbb{N}$». أين الخطأ في البرهان؟",
+  "options": [
+   "لا يجوز افتراض صحة $P(n)$ في البرهان بالتدريج",
+   "لم يتحقق من صحة الخاصة عند البداية $P(0)$",
+   "الانتقال من $P(n)$ إلى $P(n+1)$ خاطئ حسابياً",
+   "كان يجب أن يبرهن $P(n+1) \\Rightarrow P(n)$"
+  ],
+  "correct": 1,
+  "explanation": "خطوة الانتقال $P(n) \\Rightarrow P(n+1)$ سليمة فعلاً! المشكلة أن الأساس $P(0)$، أي $0 = 1$، خاطئ ولم يتحقق منه الطالب. التدريج يحتاج الشرطين معاً: الأساس والانتقال."
+ },
+ {
+  "id": 34,
+  "section": 4,
+  "text": "نزوّد $\\mathbb{R}^*$ بالقانون $x * y = \\dfrac{xy}{3}$، فتكون $(\\mathbb{R}^*, *)$ زمرة. إن نظير العنصر $6$ فيها هو:",
+  "options": [
+   "$\\frac{1}{2}$",
+   "$\\frac{3}{2}$",
+   "$3$",
+   "$\\frac{1}{6}$"
+  ],
+  "correct": 1,
+  "explanation": "أولاً الحيادي: $\\frac{xe}{3} = x$ فيكون $e = 3$. ثانياً النظير: $\\frac{6y}{3} = 3$ فيكون $2y = 3$ ومنه $y = \\frac{3}{2}$.<br><strong>الفخ:<\/strong> حل $6 * y = 1$ يعطي $\\frac{1}{2}$، لكن الحيادي هنا ليس $1$ بل $3$."
+ },
+ {
+  "id": 35,
+  "section": 4,
+  "text": "لتكن $G = \\{e, a, b, c\\}$ زمرة من أربعة عناصر حياديها $e$، وفيها $a * a = b$. إن $b * c$ يساوي:",
+  "options": [
+   "$c$",
+   "$e$",
+   "$b$",
+   "$a$"
+  ],
+  "correct": 3,
+  "explanation": "بما أن $a^2 = b \\neq e$ فرتبة $a$ ليست $1$ ولا $2$. وهي تقسم $4$ (لاغرانج)، إذن تساوي $4$ والزمرة دورية: $b = a^2$ و $c = a^3$. ومنه $b * c = a^2 * a^3 = a^5 = a^4 * a = a$."
+ },
+ {
+  "id": 36,
+  "section": 4,
+  "text": "عدد الزمر الجزئية في الزمرة $(\\mathbb{Z}_{20}, +)$ يساوي:",
+  "options": [
+   "$4$",
+   "$6$",
+   "$8$",
+   "الإجابات الثلاث الأخرى خاطئة"
+  ],
+  "correct": 1,
+  "explanation": "في الزمرة الدورية المنتهية من الرتبة $n$ توجد زمرة جزئية وحيدة لكل قاسم موجب للعدد $n$. قواسم $20$ هي $1, 2, 4, 5, 10, 20$ أي $6$ زمر جزئية.<br><strong>الفخ:<\/strong> $8 = \\varphi(20)$ هو عدد المولّدات، وليس عدد الزمر الجزئية."
+ },
+ {
+  "id": 37,
+  "section": 4,
+  "text": "أيّ المجموعات التالية زمرة جزئية من $(\\mathbb{R}^*, \\cdot)$؟",
+  "options": [
+   "$\\{2^n : n \\in \\mathbb{Z}\\}$",
+   "$\\{x \\in \\mathbb{R} : 0 \\lt x \\le 1\\}$",
+   "$\\{2^n : n \\in \\mathbb{N}\\}$",
+   "$\\{x \\in \\mathbb{R} : x \\lt 0\\}$"
+  ],
+  "correct": 0,
+  "explanation": "$\\{2^n : n \\in \\mathbb{Z}\\}$ تحوي $1 = 2^0$، ومغلقة بالضرب، ونظير $2^n$ هو $2^{-n}$ ينتمي إليها.<br>المجموعة مع $n \\in \\mathbb{N}$ لا تحوي $\\frac{1}{2}$ نظير $2$، والمجال $]0,1]$ لا يحوي $2$ نظير $\\frac{1}{2}$، والأعداد السالبة لا تحوي الحيادي $1$ وجداء سالبين موجب."
+ },
+ {
+  "id": 38,
+  "section": 4,
+  "text": "كم عنصراً رتبته $6$ في الزمرة $(\\mathbb{Z}_{18}, +)$؟",
+  "options": [
+   "$6$",
+   "$1$",
+   "$2$",
+   "$3$"
+  ],
+  "correct": 2,
+  "explanation": "رتبة $[a]$ هي $\\frac{18}{\\gcd(18, a)}$، فنحتاج $\\gcd(18, a) = 3$. الأعداد بين $1$ و $17$ التي تحقق ذلك هي $3$ و $15$ فقط ($6$ و $12$ يعطيان $6$، و $9$ يعطي $9$). إذن عنصران."
+ },
+ {
+  "id": 39,
+  "section": 4,
+  "text": "نرمز بـ $U_n$ لزمرة الجذور من المرتبة $n$ للواحد في $\\mathbb{C}$. إن $U_{12} \\cap U_{18}$ تساوي:",
+  "options": [
+   "$\\{1\\}$",
+   "$U_6$",
+   "$U_{36}$",
+   "$U_3$"
+  ],
+  "correct": 1,
+  "explanation": "إذا كان $z^{12} = 1$ و $z^{18} = 1$ فإن $z^6 = z^{18} \\cdot z^{-12} = 1$. وبالعكس كل $z$ يحقق $z^6 = 1$ يحقق الشرطين. إذن التقاطع $U_6$ حيث $6 = \\gcd(12, 18)$.<br><strong>الفخ:<\/strong> في $\\mathbb{Z}$ تقاطع $m\\mathbb{Z}$ و $n\\mathbb{Z}$ يعطي $\\operatorname{lcm}$، أما في زمر الجذور فيعطي $\\gcd$."
+ },
+ {
+  "id": 40,
+  "section": 4,
+  "text": "في زمرة الدائرة الواحدية $\\mathbb{U} = \\{z \\in \\mathbb{C} : |z| = 1\\}$ مع الضرب، نظير العنصر $z = \\frac{3 + 4i}{5}$ هو:",
+  "options": [
+   "$\\frac{3 - 4i}{5}$",
+   "$3 - 4i$",
+   "$\\frac{4 - 3i}{5}$",
+   "$\\frac{-3 - 4i}{5}$"
+  ],
+  "correct": 0,
+  "explanation": "في هذه الزمرة $z \\cdot \\bar{z} = |z|^2 = 1$، فنظير أي عنصر هو مرافقه: $\\bar{z} = \\frac{3 - 4i}{5}$. تحقق: $\\frac{(3+4i)(3-4i)}{25} = \\frac{9 + 16}{25} = 1$.<br><strong>الفخ:<\/strong> $-z$ هو النظير بالنسبة للجمع، والعملية هنا ضرب."
+ },
+ {
+  "id": 41,
+  "section": 4,
+  "text": "ليكن التشاكل $f : (\\mathbb{Z}, +) \\to (\\mathbb{Z}_{12}, +)$ المعرّف بـ $f(n) = [8n]$. إن $\\ker f$ و $\\operatorname{Im} f$ هما على الترتيب:",
+  "options": [
+   "$3\\mathbb{Z}$ و $\\{[0],[4],[8]\\}$",
+   "$3\\mathbb{Z}$ و $\\{[0],[8]\\}$",
+   "$4\\mathbb{Z}$ و $\\{[0],[4],[8]\\}$",
+   "$12\\mathbb{Z}$ و $\\mathbb{Z}_{12}$"
+  ],
+  "correct": 0,
+  "explanation": "المستقر جمعي وحياديه $[0]$. النواة: $12 \\mid 8n \\iff 3 \\mid 2n \\iff 3 \\mid n$، إذن $\\ker f = 3\\mathbb{Z}$. والصور: $f(0)=[0]$، $f(1)=[8]$، $f(2)=[16]=[4]$، ثم تتكرر. إذن $\\operatorname{Im} f = \\{[0],[4],[8]\\}$."
+ },
+ {
+  "id": 42,
+  "section": 4,
+  "text": "ليكن التشاكل $f : (\\mathbb{R}^*, \\cdot) \\to (\\mathbb{R}^*, \\cdot)$ المعرّف بـ $f(x) = \\dfrac{x}{|x|}$. إن $\\ker f$ تساوي:",
+  "options": [
+   "$\\{0\\}$",
+   "$]0, +\\infty[$",
+   "$\\{1, -1\\}$",
+   "$\\{1\\}$"
+  ],
+  "correct": 1,
+  "explanation": "المستقر زمرة ضرب حياديها $1$، فالنواة هي كل $x$ يحقق $\\frac{x}{|x|} = 1$، أي $x = |x|$، أي كل الأعداد الموجبة تماماً.<br><strong>الفخ:<\/strong> $\\{1, -1\\}$ هي الصورة $\\operatorname{Im} f$ وليست النواة. و $0$ لا ينتمي أصلاً إلى المنطلق $\\mathbb{R}^*$."
+ },
+ {
+  "id": 43,
+  "section": 4,
+  "text": "ليكن $f : (\\mathbb{Z}, +) \\to (\\mathbb{R}^*, \\cdot)$ تشاكلاً زمرياً يحقق $f(2) = 9$ و $f(1) \\lt 0$. إن $f(3)$ يساوي:",
+  "options": [
+   "$-9$",
+   "$27$",
+   "$-27$",
+   "$\\frac{27}{2}$"
+  ],
+  "correct": 2,
+  "explanation": "$f(2) = f(1+1) = f(1) \\cdot f(1) = f(1)^2 = 9$، ولأن $f(1) \\lt 0$ فإن $f(1) = -3$. ومنه $f(3) = f(2) \\cdot f(1) = 9 \\times (-3) = -27$.<br><strong>الفخ:<\/strong> $\\frac{27}{2}$ ينتج إذا ظننا أن $f(n)$ يتناسب مع $n$، وهذا صحيح فقط عندما يكون المستقر جمعياً."
+ },
+ {
+  "id": 44,
+  "section": 4,
+  "text": "أيّ التطبيقات التالية من $(\\mathbb{R}^*, \\cdot)$ إلى $(\\mathbb{R}^*, \\cdot)$ <u>ليس<\/u> تشاكلاً زمرياً؟",
+  "options": [
+   "$f(x) = 2x$",
+   "$f(x) = x^2$",
+   "$f(x) = |x|$",
+   "$f(x) = \\frac{1}{x}$"
+  ],
+  "correct": 0,
+  "explanation": "نتحقق من $f(xy) = f(x) f(y)$. من أجل $f(x) = 2x$: الطرف الأول $2xy$ والثاني $4xy$، فهو ليس تشاكلاً. وأسرع من ذلك: $f(1) = 2 \\neq 1$، فصورة الحيادي ليست الحيادي.<br><strong>الفخ:<\/strong> $f(x) = 2x$ تشاكل على $(\\mathbb{R}, +)$، لكنه ليس كذلك مع الضرب."
+ },
+ {
+  "id": 45,
+  "section": 4,
+  "text": "في الزمرة $(S_5, \\circ)$ ليكن $\\sigma = (1\\;2\\;3) \\circ (3\\;4\\;5)$. إن رتبة $\\sigma$ وإشارته هما:",
+  "options": [
+   "الرتبة $5$ وهو زوجي",
+   "الرتبة $3$ وهو زوجي",
+   "الرتبة $9$ وهو فردي",
+   "الرتبة $5$ وهو فردي"
+  ],
+  "correct": 0,
+  "explanation": "الدورتان غير منفصلتين (تشتركان في $3$)، فلا يجوز أخذ $\\operatorname{lcm}(3,3) = 3$ مباشرة. نحسب التركيب من اليمين: $1 \\to 2$، $2 \\to 3$، $3 \\to 4$، $4 \\to 5$، $5 \\to 3 \\to 1$. إذن $\\sigma = (1\\;2\\;3\\;4\\;5)$ ورتبته $5$. والدورة ذات الطول $5$ تُكتب بـ $4$ مناقلات، فهو زوجي."
+ },
+ {
+  "id": 46,
+  "section": 4,
+  "text": "ليكن $\\sigma = (1\\;5\\;3\\;2)(4\\;6) \\in S_6$. إن $\\sigma^{2026}$ يساوي:",
+  "options": [
+   "$(1\\;5\\;3\\;2)$",
+   "$I$ (التبديل المطابق)",
+   "$(1\\;3)(2\\;5)(4\\;6)$",
+   "$(1\\;3)(2\\;5)$"
+  ],
+  "correct": 3,
+  "explanation": "رتبة $\\sigma$ هي $\\operatorname{lcm}(4, 2) = 4$، و $2026 = 4 \\times 506 + 2$، إذن $\\sigma^{2026} = \\sigma^2$. نحسب: $1 \\to 5 \\to 3$، $3 \\to 2 \\to 1$، $5 \\to 3 \\to 2$، $2 \\to 1 \\to 5$، بينما $4$ و $6$ يعودان إلى نفسيهما. إذن $\\sigma^2 = (1\\;3)(2\\;5)$."
+ },
+ {
+  "id": 47,
+  "section": 4,
+  "text": "ما أكبر رتبة ممكنة لعنصر في الزمرة $(S_8, \\circ)$؟",
+  "options": [
+   "$8$",
+   "$56$",
+   "$15$",
+   "$12$"
+  ],
+  "correct": 2,
+  "explanation": "رتبة التبديل هي $\\operatorname{lcm}$ لأطوال دوراته المنفصلة، ومجموع الأطوال لا يتجاوز $8$. نبحث عن أفضل توزيع: $5 + 3 = 8$ يعطي $\\operatorname{lcm}(5,3) = 15$، وهو الأكبر ($4+3$ يعطي $12$، و $8$ يعطي $8$، و $5+2$ يعطي $10$).<br><strong>الفخ:<\/strong> $56 = 7 \\times 8$ يحتاج دورتين مجموع طوليهما $15$، وهذا غير ممكن في $S_8$."
+ },
+ {
+  "id": 48,
+  "section": 4,
+  "text": "لتكن $G$ زمرة رتبتها $35$، ولتكن $H$ و $K$ زمرتين جزئيتين منها رتبتاهما $5$ و $7$. عندئذٍ $H \\cap K$:",
+  "options": [
+   "قد تحوي عنصرين مختلفين",
+   "رتبتها $35$",
+   "تساوي $\\{e\\}$ دائماً",
+   "خالية"
+  ],
+  "correct": 2,
+  "explanation": "التقاطع زمرة جزئية من $H$ ومن $K$، فرتبته تقسم $5$ وتقسم $7$ (لاغرانج)، إذن تقسم $\\gcd(5,7) = 1$. فالتقاطع هو $\\{e\\}$.<br><strong>الفخ:<\/strong> تقاطع زمرتين جزئيتين لا يكون خالياً أبداً لأن الحيادي ينتمي إلى كلتيهما."
+ },
+ {
+  "id": 49,
+  "section": 5,
+  "text": "في القسمة الإقليدية للعدد $-85$ على $12$، حاصل القسمة $q$ والباقي $r$ هما:",
+  "options": [
+   "$q = -7,\\; r = -1$",
+   "$q = -8,\\; r = 11$",
+   "$q = -7,\\; r = 1$",
+   "$q = -8,\\; r = 1$"
+  ],
+  "correct": 1,
+  "explanation": "نبحث عن $-85 = 12q + r$ مع $0 \\le r \\lt 12$. لدينا $12 \\times (-8) = -96$ و $-85 - (-96) = 11$. إذن $q = -8$ و $r = 11$.<br><strong>الفخ:<\/strong> $-85 = 12 \\times (-7) - 1$ مساواة صحيحة، لكن الباقي لا يجوز أن يكون سالباً."
+ },
+ {
+  "id": 50,
+  "section": 5,
+  "text": "إذا كان اليوم هو الأربعاء، فما اليوم الذي يأتي بعد $1000$ يوم بالضبط؟",
+  "options": [
+   "الأربعاء",
+   "الخميس",
+   "الثلاثاء",
+   "الاثنين"
+  ],
+  "correct": 2,
+  "explanation": "نحسب بقياس $7$: $1000 = 7 \\times 142 + 6$، إذن $1000 \\equiv 6 \\equiv -1 \\pmod 7$. أي نرجع يوماً واحداً: الثلاثاء."
+ },
+ {
+  "id": 51,
+  "section": 5,
+  "text": "ليكن $a = 2295$ و $b = 1768$، وبفرض $r_0 = a$ و $r_1 = b$ في خوارزمية إقليدس. عندئذٍ:",
+  "options": [
+   "$\\gcd(a,b) = 34 \\;\\land\\; r_4 = 187$",
+   "$\\gcd(a,b) = 17 \\;\\land\\; r_4 = 187$",
+   "$\\gcd(a,b) = 17 \\;\\land\\; r_4 = 153$",
+   "$\\gcd(a,b) = 34 \\;\\land\\; r_4 = 153$"
+  ],
+  "correct": 2,
+  "explanation": "$2295 = 1768 \\times 1 + 527 \\Rightarrow r_2 = 527$<br>$1768 = 527 \\times 3 + 187 \\Rightarrow r_3 = 187$<br>$527 = 187 \\times 2 + 153 \\Rightarrow r_4 = 153$<br>$187 = 153 \\times 1 + 34 \\Rightarrow r_5 = 34$<br>$153 = 34 \\times 4 + 17 \\Rightarrow r_6 = 17$<br>$34 = 17 \\times 2 + 0$<br>آخر باقٍ غير معدوم هو $17$.<br><strong>الفخ:<\/strong> أول باقٍ ينتج من القسمة هو $r_2$ وليس $r_1$."
+ },
+ {
+  "id": 52,
+  "section": 5,
+  "text": "بتطبيق خوارزمية إقليدس لإيجاد ثنائية بيزو للمعادلة $97u + 35v = 1$ نجد:",
+  "options": [
+   "$(u, v) = (-9, 25)$",
+   "$(u, v) = (13, -36)$",
+   "$(u, v) = (13, -35)$",
+   "$(u, v) = (-13, 36)$"
+  ],
+  "correct": 1,
+  "explanation": "حواصل القسمة: $2, 1, 3, 2, 1$. نبدأ بـ $(1,0)$ و $(0,1)$ ونطبق $u_{k+1} = u_{k-1} - q_k u_k$ (وكذلك $v$):<br>$(1,-2),\\; (-1,3),\\; (4,-11),\\; (-9,25),\\; (13,-36)$.<br>تحقق: $97 \\times 13 - 35 \\times 36 = 1261 - 1260 = 1$.<br><strong>نصيحة:<\/strong> في الامتحان عوّض الخيارات بالآلة الحاسبة؛ $(-9, 25)$ مثلاً تعطي $2$ لأنها السطر ما قبل الأخير، و $(-13, 36)$ تعطي $-1$."
+ },
+ {
+  "id": 53,
+  "section": 5,
+  "text": "من أجل أيّ قيمة لـ $c$ يكون للمعادلة $12x + 18y = c$ حل في $\\mathbb{Z}^2$؟",
+  "options": [
+   "$c = 42$",
+   "$c = 40$",
+   "$c = 45$",
+   "$c = 32$"
+  ],
+  "correct": 0,
+  "explanation": "$12\\mathbb{Z} + 18\\mathbb{Z} = \\gcd(12, 18)\\mathbb{Z} = 6\\mathbb{Z}$. فالمعادلة قابلة للحل إذا وفقط إذا كان $6 \\mid c$، ومن بين القيم المعطاة $42 = 6 \\times 7$ فقط. (مثلاً $x = -1,\\; y = 3$.)"
+ },
+ {
+  "id": 54,
+  "section": 5,
+  "text": "عددان طبيعيان $a$ و $b$ يحققان $\\gcd(a,b) = 6$ و $\\operatorname{lcm}(a,b) = 180$. إذا كان $a = 36$ فإن $b$ يساوي:",
+  "options": [
+   "$60$",
+   "$90$",
+   "$30$",
+   "$5$"
+  ],
+  "correct": 2,
+  "explanation": "نستخدم $\\gcd(a,b) \\times \\operatorname{lcm}(a,b) = a \\times b$: $6 \\times 180 = 1080 = 36b$ ومنه $b = 30$. تحقق: $\\gcd(36, 30) = 6$."
+ },
+ {
+  "id": 55,
+  "section": 5,
+  "text": "رقم الآحاد في العدد $7^{2026}$ هو:",
+  "options": [
+   "$3$",
+   "$9$",
+   "$1$",
+   "$7$"
+  ],
+  "correct": 1,
+  "explanation": "رقم الآحاد هو الباقي بقياس $10$. قوى $7$ تعطي: $7, 9, 3, 1$ ثم تتكرر كل $4$. وبما أن $2026 = 4 \\times 506 + 2$ فالناتج هو الثاني في الدورة: $9$."
+ },
+ {
+  "id": 56,
+  "section": 5,
+  "text": "باقي قسمة $2^{100}$ على $13$ هو:",
+  "options": [
+   "$3$",
+   "$1$",
+   "$9$",
+   "$4$"
+  ],
+  "correct": 0,
+  "explanation": "$13$ أولي ولا يقسم $2$، فبحسب فيرما $2^{12} \\equiv 1 \\pmod{13}$. و $100 = 12 \\times 8 + 4$، إذن $2^{100} \\equiv 2^4 = 16 \\equiv 3 \\pmod{13}$.<br><strong>الفخ:<\/strong> نقسم الأس على $12$ (أي $p - 1$) وليس على $13$."
+ },
+ {
+  "id": 57,
+  "section": 5,
+  "text": "كم قاسماً غير معدوم للصفر في الحلقة $(\\mathbb{Z}_{15}, +, \\cdot)$؟",
+  "options": [
+   "$6$",
+   "$7$",
+   "$8$",
+   "$2$"
+  ],
+  "correct": 0,
+  "explanation": "في $\\mathbb{Z}_n$ كل عنصر غير معدوم إما قلوب أو قاسم للصفر. القواسم هي التي لا تكون أولية مع $15$: $3, 5, 6, 9, 10, 12$ أي $6$ عناصر.<br><strong>الفخ:<\/strong> $8 = \\varphi(15)$ هو عدد العناصر القلوبة."
+ },
+ {
+  "id": 58,
+  "section": 5,
+  "text": "حل المعادلة $[5] \\cdot x = [3]$ في الحلقة $(\\mathbb{Z}_{14}, +, \\cdot)$ هو:",
+  "options": [
+   "المعادلة ليس لها حل",
+   "$x = [2]$",
+   "$x = [3]$",
+   "$x = [9]$"
+  ],
+  "correct": 3,
+  "explanation": "$\\gcd(5, 14) = 1$ فـ $[5]$ قلوب، ونظيره $[3]$ لأن $5 \\times 3 = 15 \\equiv 1$. نضرب الطرفين بـ $[3]$: $x = [3] \\cdot [3] = [9]$. تحقق: $5 \\times 9 = 45 = 3 \\times 14 + 3$.<br><strong>الفخ:<\/strong> $[3]$ هو نظير $[5]$، وليس حل المعادلة."
+ },
+ {
+  "id": 59,
+  "section": 5,
+  "text": "عدد حلول المعادلة $x^2 = [1]$ في الحلقة $(\\mathbb{Z}_{15}, +, \\cdot)$ هو:",
+  "options": [
+   "$1$",
+   "$3$",
+   "$2$",
+   "الإجابات الثلاث الأخرى خاطئة"
+  ],
+  "correct": 3,
+  "explanation": "بالتجريب: $1^2 = 1$، $4^2 = 16 \\equiv 1$، $11^2 = 121 \\equiv 1$، $14^2 = 196 \\equiv 1$. فالحلول أربعة: $[1], [4], [11], [14]$، والعدد $4$ غير موجود بين الخيارات الثلاثة.<br><strong>الفخ:<\/strong> القاعدة «حلّان فقط $\\pm 1$» صحيحة في الحقول والحلقات التامة. لكن $\\mathbb{Z}_{15}$ ليست تامة، فمن $(x-1)(x+1) = 0$ لا نستنتج أن أحد العاملين معدوم."
+ },
+ {
+  "id": 60,
+  "section": 5,
+  "text": "ليكن $I$ مثالياً في الحلقة $\\mathbb{Z}$ يحوي العددين $15$ و $22$. عندئذٍ:",
+  "options": [
+   "$I = 330\\mathbb{Z}$",
+   "$I = 37\\mathbb{Z}$",
+   "$I = \\mathbb{Z}$",
+   "$I = 15\\mathbb{Z} \\cup 22\\mathbb{Z}$"
+  ],
+  "correct": 2,
+  "explanation": "المثالي مغلق بالجمع وبالضرب بأي عدد صحيح، فهو يحوي $15u + 22v$ لكل $u, v$. وبما أن $\\gcd(15, 22) = 1$ يوجد $u, v$ يعطيان $1$ (مثلاً $15 \\times 3 - 22 \\times 2 = 1$). ومتى احتوى المثالي على $1$ أصبح الحلقة كلها."
+ }
+];
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        let activeQuestions = [];
+        let userAnswers = {}; // { questionId: selectedIndex }
+        let currentIndex = 0;
+        let viewMode = 'single'; // 'single' or 'all'
+        let timerMode = 'countdown'; // 'countdown' or 'stopwatch'
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        const TOTAL_COUNTDOWN_SECONDS = 90 * 60; // 90 minutes
+
+        // =========================================================================
+        // 3. KATEX RENDERING HELPER
+        // =========================================================================
+        function renderMath(container) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(container || document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function getSectionName(secId) {
+            const sec = SECTIONS.find(s => s.id === secId);
+            return sec ? sec.name : '';
+        }
+
+        // =========================================================================
+        // 4. EXAM LIFECYCLE
+        // =========================================================================
+        function startExam() {
+            const shouldShuffle = document.getElementById('shuffleToggle').checked;
+            timerMode = document.getElementById('timerModeSelect').value;
+
+            activeQuestions = [...QUESTIONS_DATA];
+            if (shouldShuffle) {
+                for (let i = activeQuestions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+                }
+            }
+
+            userAnswers = {};
+            currentIndex = 0;
+            secondsElapsed = 0;
+            viewMode = 'single';
+
+            // UI transitions
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('examToolbar').classList.remove('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+
+            document.getElementById('toggleViewBtn').textContent = 'عرض جميع الأسئلة';
+            updateProgressUI();
+            renderNavigator();
+            renderQuestions();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+                if (timerMode === 'countdown' && secondsElapsed >= TOTAL_COUNTDOWN_SECONDS) {
+                    clearInterval(timerInterval);
+                    confirmSubmitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            let secs = timerMode === 'countdown'
+                ? Math.max(0, TOTAL_COUNTDOWN_SECONDS - secondsElapsed)
+                : secondsElapsed;
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+            if (timerMode === 'countdown' && secs <= 300) {
+                display.classList.add('text-[#dc2626]');
+            } else {
+                display.classList.remove('text-[#dc2626]');
+            }
+        }
+
+        function formatDuration(totalSecs) {
+            const mins = Math.floor(totalSecs / 60);
+            const secs = totalSecs % 60;
+            return `${mins} دقيقة و ${secs} ثانية`;
+        }
+
+        // =========================================================================
+        // 5. RENDERING QUESTIONS & NAVIGATOR
+        // =========================================================================
+        function buildQuestionCardHTML(q, displayNumber) {
+            const selected = userAnswers[q.id];
+            const optionsHTML = q.options.map((optText, idx) => {
+                const isSelected = selected === idx;
+                return `
+                    <button type="button"
+                        onclick="selectOption(${q.id}, ${idx}, ${displayNumber - 1})"
+                        class="option-card w-full text-right p-3.5 sm:p-4 rounded-xl border-2 ${isSelected ? 'selected' : 'border-slate-200 bg-white'} flex items-center gap-3.5 cursor-pointer">
+                        <span class="option-letter w-8 h-8 rounded-lg border-2 ${isSelected ? 'border-[#1e3a8a] bg-[#1e3a8a] text-white' : 'border-slate-300 bg-slate-50 text-slate-700'} flex items-center justify-center font-bold text-sm shrink-0">
+                            ${LETTERS[idx]}
+                        </span>
+                        <span class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed flex-1">${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <article id="q-card-${displayNumber}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0f172a] text-white text-xs sm:text-sm font-bold">
+                            السؤال ${displayNumber} من 60
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                            ${getSectionName(q.section)}
+                        </span>
+                    </div>
+                    <div class="text-slate-900 text-base sm:text-lg font-bold leading-loose mb-5">
+                        ${q.text}
+                    </div>
+                    <div class="space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const pagination = document.getElementById('paginationControls');
+            const allSubmit = document.getElementById('allModeSubmitWrap');
+
+            if (viewMode === 'single') {
+                const q = activeQuestions[currentIndex];
+                container.innerHTML = buildQuestionCardHTML(q, currentIndex + 1);
+                pagination.classList.remove('hidden');
+                allSubmit.classList.add('hidden');
+
+                document.getElementById('pageIndicator').textContent = `سؤال ${currentIndex + 1} من ${activeQuestions.length}`;
+                document.getElementById('prevBtn').disabled = currentIndex === 0;
+                document.getElementById('nextBtn').disabled = currentIndex === activeQuestions.length - 1;
+            } else {
+                container.innerHTML = activeQuestions.map((q, idx) => buildQuestionCardHTML(q, idx + 1)).join('');
+                pagination.classList.add('hidden');
+                allSubmit.classList.remove('hidden');
+            }
+
+            renderMath(container);
+        }
+
+        function selectOption(questionId, optionIndex, arrayIndex) {
+            userAnswers[questionId] = optionIndex;
+            updateProgressUI();
+            renderNavigator();
+
+            if (viewMode === 'single') {
+                renderQuestions();
+            } else {
+                // Re-render only that specific card to avoid losing scroll position
+                const cardEl = document.getElementById(`q-card-${arrayIndex + 1}`);
+                if (cardEl) {
+                    const temp = document.createElement('div');
+                    temp.innerHTML = buildQuestionCardHTML(activeQuestions[arrayIndex], arrayIndex + 1);
+                    const newCard = temp.firstElementChild;
+                    cardEl.replaceWith(newCard);
+                    renderMath(newCard);
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'single' ? 'all' : 'single';
+            document.getElementById('toggleViewBtn').textContent =
+                viewMode === 'single' ? 'عرض جميع الأسئلة' : 'عرض سؤال تلو الآخر';
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleNavigator() {
+            const panel = document.getElementById('navigatorPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            grid.innerHTML = activeQuestions.map((q, idx) => {
+                const isAnswered = userAnswers[q.id] !== undefined;
+                const isCurrent = viewMode === 'single' && idx === currentIndex;
+                let classes = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+                if (isAnswered) {
+                    classes += 'bg-[#1e3a8a] text-white border-[#1e3a8a] ';
+                } else {
+                    classes += 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 ';
+                }
+                if (isCurrent) {
+                    classes += 'ring-2 ring-amber-400 ring-offset-1 ';
+                }
+                return `<button type="button" onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            if (viewMode === 'single') {
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const el = document.getElementById(`q-card-${idx + 1}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+            document.getElementById('navigatorPanel').classList.add('hidden');
+        }
+
+        function updateProgressUI() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answeredCount').textContent = answered;
+            const pct = (answered / activeQuestions.length) * 100;
+            document.getElementById('progressBarFill').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 6. SUBMISSION & RESULTS
+        // =========================================================================
+        function requestSubmitExam() {
+            const answered = Object.keys(userAnswers).length;
+            const unanswered = activeQuestions.length - answered;
+            const msgEl = document.getElementById('confirmModalMessage');
+
+            if (unanswered > 0) {
+                msgEl.innerHTML = `لقد أجبت عن <strong>${answered}</strong> سؤالاً من أصل 60، ولا يزال هناك <strong class="text-[#dc2626]">${unanswered}</strong> سؤالاً بدون إجابة. هل أنت متأكد من رغبتك في إنهاء الاختبار الآن وعرض النتيجة؟`;
+            } else {
+                msgEl.innerHTML = `لقد أجبت عن جميع الأسئلة (60 / 60). هل تريد إنهاء الاختبار الآن وعرض النتيجة النهائية؟`;
+            }
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmSubmitExam() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('examToolbar').classList.add('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            calculateAndDisplayResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateAndDisplayResults() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            const sectionStats = {};
+            SECTIONS.forEach(s => {
+                sectionStats[s.id] = { name: s.name, total: 0, correct: 0 };
+            });
+
+            activeQuestions.forEach(q => {
+                sectionStats[q.section].total++;
+                const ans = userAnswers[q.id];
+                if (ans === undefined) {
+                    skippedCount++;
+                } else if (ans === q.correct) {
+                    correctCount++;
+                    sectionStats[q.section].correct++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / activeQuestions.length) * 100);
+
+            // Header styling & grade status
+            const banner = document.getElementById('resultHeaderBanner');
+            const badge = document.getElementById('gradeBadge');
+            if (percentage >= 85) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-emerald-800 to-[#059669] text-center';
+                badge.textContent = 'ممتاز — أداء رائع جداً!';
+            } else if (percentage >= 60) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] text-center';
+                badge.textContent = 'ناجح — مستوى جيد جداً';
+            } else {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-slate-800 to-[#dc2626] text-center';
+                badge.textContent = 'يحتاج إلى مراجعة إضافية (علامة النجاح 60%)';
+            }
+
+            document.getElementById('scoreValue').textContent = correctCount;
+            document.getElementById('percentageText').textContent = `النسبة المئوية: ${percentage}%`;
+            document.getElementById('timeSpentText').textContent = `الوقت المستغرق: ${formatDuration(secondsElapsed)}`;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statSkipped').textContent = skippedCount;
+
+            // Chapter breakdown bars
+            const breakdownEl = document.getElementById('chapterBreakdown');
+            breakdownEl.innerHTML = SECTIONS.map(s => {
+                const st = sectionStats[s.id];
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                const barColor = pct >= 75 ? 'bg-[#059669]' : pct >= 50 ? 'bg-[#1e3a8a]' : 'bg-[#dc2626]';
+                return `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                            <span>${st.name}</span>
+                            <span dir="ltr">${st.correct} / ${st.total} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 7. SOLUTIONS & EXPLANATIONS VIEW
+        // =========================================================================
+        function revealSolutions() {
+            const sec = document.getElementById('solutionsSection');
+            sec.classList.remove('hidden');
+            filterSolutions('all');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function filterSolutions(filterType) {
+            // Update active filter pill styling
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white transition';
+                } else {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+
+            const container = document.getElementById('solutionsContainer');
+            const filtered = activeQuestions.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+                const ans = userAnswers[q.id];
+                if (filterType === 'correct') return ans === q.correct;
+                if (filterType === 'wrong') return ans !== undefined && ans !== q.correct;
+                if (filterType === 'skipped') return ans === undefined;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 font-semibold">
+                        لا توجد أسئلة ضمن هذا التصنيف.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ q, num }) => {
+                const ans = userAnswers[q.id];
+                const isCorrect = ans === q.correct;
+                const isSkipped = ans === undefined;
+
+                let statusBadge = '';
+                if (isCorrect) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-[#059669]">✓ إجابة صحيحة</span>`;
+                } else if (isSkipped) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200 text-slate-700">• لم يتم الحل</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-[#dc2626]">✕ إجابة خاطئة</span>`;
+                }
+
+                const optionsHTML = q.options.map((optText, idx) => {
+                    const isRightOpt = idx === q.correct;
+                    const isUserWrongOpt = idx === ans && ans !== q.correct;
+
+                    let boxClass = 'border-slate-200 bg-white text-slate-700';
+                    let letterClass = 'border-slate-300 bg-slate-50 text-slate-600';
+                    let tag = '';
+
+                    if (isRightOpt) {
+                        boxClass = 'border-[#059669] bg-emerald-50 text-emerald-950';
+                        letterClass = 'border-[#059669] bg-[#059669] text-white';
+                        tag = `<span class="text-xs font-bold text-[#059669] shrink-0">الإجابة الصحيحة</span>`;
+                    } else if (isUserWrongOpt) {
+                        boxClass = 'border-[#dc2626] bg-red-50 text-red-950';
+                        letterClass = 'border-[#dc2626] bg-[#dc2626] text-white';
+                        tag = `<span class="text-xs font-bold text-[#dc2626] shrink-0">إجابتك</span>`;
+                    }
+
+                    return `
+                        <div class="p-3 rounded-xl border-2 ${boxClass} flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-md border ${letterClass} flex items-center justify-center font-bold text-xs shrink-0">
+                                ${LETTERS[idx]}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium flex-1 leading-relaxed">${optText}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] text-white text-xs font-bold">السؤال ${num}</span>
+                                <span class="text-xs text-slate-500 font-semibold">${getSectionName(q.section)}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="text-slate-900 text-base font-bold leading-loose">
+                            ${q.text}
+                        </div>
+
+                        <div class="space-y-2">
+                            ${optionsHTML}
+                        </div>
+
+                        <div class="mt-3 p-4 rounded-xl bg-slate-50 border-r-4 border-[#1e3a8a] text-sm text-slate-800 leading-loose">
+                            <div class="font-extrabold text-[#1e3a8a] mb-1">الشرح والحل التفصيلي:</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            renderMath(container);
+        }
+
+        function retakeExam() {
+            clearInterval(timerInterval);
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial KaTeX pass on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMath(document.body);
+        });
+    </script>
+</body>
+</html>
