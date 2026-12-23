@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار الشامل لمقرر البنى الجبرية (BAS401) | الجامعة الافتراضية السورية</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- KaTeX CSS & JS via jsDelivr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Ensure KaTeX math renders cleanly in LTR inside RTL Arabic sentences */
+        .katex {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-size: 1.08em;
+        }
+        .katex-display {
+            direction: ltr;
+            unicode-bidi: isolate;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.4rem 0;
+        }
+
+        /* Official SVU-style Option Box */
+        .option-card {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-card:hover {
+            border-color: #1e3a8a;
+            background-color: #eff6ff;
+        }
+        .option-card.selected {
+            border-color: #1e3a8a;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+        }
+        .option-card.selected .option-letter {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+        }
+
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Academic Top Header -->
+    <header class="bg-[#0f172a] text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#1e3a8a] border border-blue-400/30 flex items-center justify-center font-extrabold text-lg text-blue-100 shrink-0">
+                    B
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">الاختبار الشامل لمقرر البنى الجبرية (BAS401)</h1>
+                    <p class="text-xs sm:text-sm text-slate-300">الجامعة الافتراضية السورية (SVU - ITE) • محاكاة رسمية بدون تلميحات</p>
+                </div>
+            </div>
+            <div class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-full text-slate-200 font-medium">
+                60 سؤالاً • 5 محاور رئيسية
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Exam Toolbar (Visible only during Exam) -->
+    <div id="examToolbar" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Progress & Timer -->
+            <div class="flex items-center gap-4 text-sm font-semibold">
+                <div class="flex items-center gap-1.5 text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1e3a8a]"></span>
+                    <span>المجاب: <span id="answeredCount" class="text-[#1e3a8a] font-bold">0</span> / 60</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200" dir="ltr">
+                    <span id="timerDisplay" class="font-mono font-bold text-sm">90:00</span>
+                    <span class="text-xs text-slate-500">⏱</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="toggleViewBtn" onclick="toggleViewMode()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    عرض جميع الأسئلة
+                </button>
+                <button id="toggleNavBtn" onclick="toggleNavigator()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    فهرس الأسئلة (1-60)
+                </button>
+                <button onclick="requestSubmitExam()" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-[#059669] hover:bg-emerald-700 text-white shadow-sm transition">
+                    إنهاء الاختبار وعرض النتيجة
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar Line -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="progressBarFill" class="h-full bg-[#1e3a8a] transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Collapsible Question Navigator Drawer -->
+    <div id="navigatorPanel" class="hidden bg-slate-50 border-b border-slate-200 shadow-inner">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800">الانتقال السريع بين الأسئلة (1 - 60)</h3>
+                <div class="flex items-center gap-3 text-xs text-slate-600">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#1e3a8a] inline-block"></span> مُجاب</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> غير مُجاب</span>
+                    <button onclick="toggleNavigator()" class="text-slate-500 hover:text-slate-800 font-bold mr-2">✕ إغلاق</button>
+                </div>
+            </div>
+            <div id="navigatorGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="startScreen" class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">محاكاة كاملة للامتحان النهائي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اختبار مقرر البنى الجبرية (BAS401)</h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        اختبار شامل مكون من <strong>60 سؤالاً</strong> بمستوى الامتحان الفعلي، مصمم <strong>بدون أي تلميحات</strong> أثناء الحل لتقييم جاهزيتك الحقيقية، مع تصحيح فوري وشرح تفصيلي لكل سؤال بعد الإنهاء.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Syllabus Coverage -->
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 mb-3">المحاور المشمولة في الاختبار (مع استثناء تابع الجزء الصحيح المحذوف):</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">1.</span> جبر المنطق والمجموعات والعلاقات (12 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">2.</span> التطبيقات: التباين والغمر والتركيب (12 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">3.</span> الأعداد الطبيعية وطرائق العد (8 أسئلة)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+                                <span class="font-bold text-[#1e3a8a]">4.</span> الزمر والتباديل والتشاكلات الزمرية (14 سؤالاً)
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 sm:col-span-2">
+                                <span class="font-bold text-[#1e3a8a]">5.</span> الحلقات، قابلية القسمة، إقليدس، بيزو، والحقول (14 سؤالاً)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Settings -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h3 class="text-sm font-bold text-slate-800">إعدادات الاختبار:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="shuffleToggle" class="w-4 h-4 rounded text-[#1e3a8a] focus:ring-[#1e3a8a]">
+                                <span class="text-slate-700 font-medium">بعثرة ترتيب الأسئلة عشوائياً</span>
+                            </label>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-slate-700 font-medium">المؤقت:</span>
+                                <select id="timerModeSelect" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-sm text-slate-800 focus:outline-none focus:border-[#1e3a8a]">
+                                    <option value="countdown" selected>مؤقت تنازلي (90 دقيقة)</option>
+                                    <option value="stopwatch">ساعة إيقاف مفتوحة</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Strict Mode Notice -->
+                    <div class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                        <span class="text-base leading-none">⚠️</span>
+                        <p>
+                            <strong>تنبيه:</strong> لن تظهر أي تلميحات أو تصحيح فوري أثناء الحل. بعد الضغط على «إنهاء الاختبار وعرض النتيجة» ستظهر علامتك من 60 مع زر لعرض الحل والشرح الرياضي التفصيلي لجميع الأسئلة.
+                        </p>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button onclick="startExam()" class="w-full py-3.5 px-6 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold text-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                        <span>بدء الاختبار الآن</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. EXAM SCREEN ==================== -->
+        <section id="examScreen" class="hidden space-y-6">
+            <!-- Container for Questions (renders either 1 question or all 60) -->
+            <div id="questionsContainer" class="space-y-6"></div>
+
+            <!-- Pagination Controls (Visible in One-by-One mode) -->
+            <div id="paginationControls" class="flex items-center justify-between gap-4 pt-2">
+                <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    → السؤال السابق
+                </button>
+                <span id="pageIndicator" class="text-sm font-bold text-slate-600">سؤال 1 من 60</span>
+                <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    السؤال التالي ←
+                </button>
+            </div>
+
+            <!-- Bottom Submit Button (Visible in All-Questions mode) -->
+            <div id="allModeSubmitWrap" class="hidden pt-4 text-center">
+                <button onclick="requestSubmitExam()" class="px-8 py-3.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-lg shadow-md transition">
+                    إنهاء الاختبار وعرض النتيجة النهائية
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULTS SCREEN ==================== -->
+        <section id="resultsScreen" class="hidden space-y-8">
+            <!-- Summary Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div id="resultHeaderBanner" class="p-6 sm:p-8 text-white bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] text-center">
+                    <span id="gradeBadge" class="inline-block px-4 py-1 rounded-full text-sm font-bold bg-white/20 mb-3">النتيجة النهائية</span>
+                    <div class="flex items-baseline justify-center gap-2 my-2" dir="ltr">
+                        <span id="scoreValue" class="text-5xl sm:text-6xl font-extrabold">0</span>
+                        <span class="text-2xl text-blue-200 font-bold">/ 60</span>
+                    </div>
+                    <p id="percentageText" class="text-xl font-bold text-blue-100">0%</p>
+                    <p id="timeSpentText" class="text-xs sm:text-sm text-blue-200 mt-2"></p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div id="statCorrect" class="text-2xl font-extrabold text-[#059669]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-emerald-800">إجابة صحيحة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+                            <div id="statWrong" class="text-2xl font-extrabold text-[#dc2626]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-red-800">إجابة خاطئة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                            <div id="statSkipped" class="text-2xl font-extrabold text-slate-700">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600">غير مجابة</div>
+                        </div>
+                    </div>
+
+                    <!-- Chapter Breakdown -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-3">تحليل الأداء حسب محاور المقرر:</h3>
+                        <div id="chapterBreakdown" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Encouraging Message -->
+                    <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-center text-[#1e3a8a] font-bold text-sm sm:text-base">
+                        بالتوفيق للجميع في امتحان البنى الجبرية (BAS401) — نتمنى لكم أعلى العلامات والنجاح والتفوق الدائم!
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button id="showSolutionsBtn" onclick="revealSolutions()" class="flex-1 py-4 px-6 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg transition">
+                            عرض الحل والشرح التفصيلي لجميع الأسئلة (60 سؤالاً)
+                        </button>
+                        <button onclick="retakeExam()" class="py-4 px-6 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-base transition">
+                            إعادة الاختبار من جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 4. SOLUTIONS & EXPLANATIONS ==================== -->
+            <div id="solutionsSection" class="hidden space-y-5 pt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-lg font-extrabold text-slate-900">الحل والشرح التفصيلي لجميع الأسئلة</h2>
+                    <div class="flex flex-wrap gap-2" id="solutionFilters">
+                        <button onclick="filterSolutions('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white transition">الكل (60)</button>
+                        <button onclick="filterSolutions('wrong')" data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الخاطئة</button>
+                        <button onclick="filterSolutions('correct')" data-filter="correct" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الصحيحة</button>
+                        <button onclick="filterSolutions('skipped')" data-filter="skipped" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">غير المجابة</button>
+                    </div>
+                </div>
+
+                <div id="solutionsContainer" class="space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal (No browser alert/confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">تأكيد إنهاء الاختبار</h3>
+            <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    متابعة الحل
+                </button>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white font-bold text-sm transition">
+                    نعم، إنهاء وعرض النتيجة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Always Visible) -->
+    <footer class="bg-[#0f172a] text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center space-y-2">
+            <p class="text-sm sm:text-base font-semibold text-white">
+                بالتوفيق للجميع في الامتحان — شاركوا هذا الاختبار مع زملائكم لتعم الفائدة 🌟
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 font-mono tracking-wide" dir="ltr">
+                by Muhammed Nur BENNA
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE 60 QUESTIONS DATABASE (BAS401 - SVU)
+        // Using String.raw to preserve every LaTeX backslash cleanly.
+        // =========================================================================
+        const SECTIONS = [
+            { id: 1, name: "القسم الأول: جبر المنطق والمجموعات والعلاقات" },
+            { id: 2, name: "القسم الثاني: التطبيقات (التباين والغمر والتركيب)" },
+            { id: 3, name: "القسم الثالث: الأعداد الطبيعية وطرائق العد" },
+            { id: 4, name: "القسم الرابع: الزمر والتباديل والتشاكلات الزمرية" },
+            { id: 5, name: "القسم الخامس: الحلقات، إقليدس، بيزو، والحقول" }
+        ];
+
+        const QUESTIONS_DATA = [
+            // ==================== القسم الأول (1-12) ====================
+            {
+                id: 1, section: 1,
+                text: String.raw`العبارة المنطقية المكافئة تماماً لنفي الاستلزام $\neg(A \to B)$ هي:`,
+                options: [
+                    String.raw`$\neg A \lor B$`,
+                    String.raw`$A \land \neg B$`,
+                    String.raw`$\neg A \land B$`,
+                    String.raw`$A \lor \neg B$`
+                ],
+                correct: 1,
+                explanation: String.raw`نعلم أن $A \to B \equiv \neg A \lor B$. وبأخذ النفي وتطبيق قانون دي مورغان نجد: $\neg(A \to B) \equiv \neg(\neg A \lor B) \equiv A \land \neg B$.`
+            },
+            {
+                id: 2, section: 1,
+                text: String.raw`نفي القضية المنطقية $\forall x \in \mathbb{R}, \; (x > 3 \implies x^2 > 9)$ هو:`,
+                options: [
+                    String.raw`$\exists x \in \mathbb{R}, \; (x \le 3 \implies x^2 \le 9)$`,
+                    String.raw`$\forall x \in \mathbb{R}, \; (x > 3 \land x^2 \le 9)$`,
+                    String.raw`$\exists x \in \mathbb{R}, \; (x > 3 \land x^2 \le 9)$`,
+                    String.raw`$\exists x \in \mathbb{R}, \; (x > 3 \lor x^2 \le 9)$`
+                ],
+                correct: 2,
+                explanation: String.raw`عند النفي ينقلب مكمم الشمول $\forall$ إلى مكمم الوجود $\exists$، وينقلب الاستلزام $(A \implies B)$ إلى $(A \land \neg B)$. نفي $x^2 > 9$ هو $x^2 \le 9$، فنحصل على $\exists x \in \mathbb{R}, \; (x > 3 \land x^2 \le 9)$.`
+            },
+            {
+                id: 3, section: 1,
+                text: String.raw`لتكن أداة النفي المشترك $p \downarrow q$ التي تكون صحيحة ($T$) فقط عندما تكون كل من $p$ و $q$ خاطئة ($F$). عندئذٍ القضية المركبة $(p \downarrow p) \downarrow (q \downarrow q)$ تكافئ:`,
+                options: [
+                    String.raw`$p \lor q$`,
+                    String.raw`$p \land q$`,
+                    String.raw`$p \downarrow q$`,
+                    String.raw`$\neg p \lor \neg q$`
+                ],
+                correct: 1,
+                explanation: String.raw`لدينا $p \downarrow q \equiv \neg(p \lor q) \equiv \neg p \land \neg q$. ومنه $p \downarrow p \equiv \neg p$ و $q \downarrow q \equiv \neg q$. وبالتالي $(p \downarrow p) \downarrow (q \downarrow q) \equiv (\neg p) \downarrow (\neg q) \equiv \neg(\neg p \lor \neg q) \equiv p \land q$.`
+            },
+            {
+                id: 4, section: 1,
+                text: String.raw`القضية المركبة $[(A \to B) \land (B \to C)] \to (A \to C)$ تمثّل:`,
+                options: [
+                    String.raw`تناقضاً (خاطئة دوماً)`,
+                    String.raw`استدلالاً (صحيحة دوماً)`,
+                    String.raw`قضية صحيحة فقط عندما تكون $A$ صحيحة`,
+                    String.raw`قضية تكافئ $A \land \neg C$`
+                ],
+                correct: 1,
+                explanation: String.raw`هذه القضية تمثل قانون القياس المنطقي (Hypothetical Syllogism)، وهي صحيحة ($T$) في جميع أسطر جدول الحقيقة، لذا فهي استدلال (Tautology).`
+            },
+            {
+                id: 5, section: 1,
+                text: String.raw`لتكن $A, B, C$ مجموعات جزئية من المجموعة الشاملة $E$. فإن المجموعة $A \setminus (B \cup C)$ تساوي:`,
+                options: [
+                    String.raw`$(A \setminus B) \cup (A \setminus C)$`,
+                    String.raw`$(A \setminus B) \cap (A \setminus C)$`,
+                    String.raw`$(A \cap B) \setminus C$`,
+                    String.raw`$A \cup (B \cap C)$`
+                ],
+                correct: 1,
+                explanation: String.raw`حسب قانون دي مورغان في المجموعات، حذف الاجتماع يعني حذف عناصر $B$ <strong>و</strong> حذف عناصر $C$ معاً، وأداة «و» تقابل التقاطع: $A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)$.`
+            },
+            {
+                id: 6, section: 1,
+                text: String.raw`إذا كانت المجموعتان $A = \{1, 2, 3, 5\}$ و $B = \{2, 3, 4, 6\}$، فإن الفرق التناظري $A \Delta B$ يساوي:`,
+                options: [
+                    String.raw`$\{2, 3\}$`,
+                    String.raw`$\{1, 5\}$`,
+                    String.raw`$\{1, 4, 5, 6\}$`,
+                    String.raw`$\{1, 2, 3, 4, 5, 6\}$`
+                ],
+                correct: 2,
+                explanation: String.raw`الفرق التناظري هو $A \Delta B = (A \cup B) \setminus (A \cap B) = (A \setminus B) \cup (B \setminus A)$. نحذف العناصر المشتركة $\{2, 3\}$ فيبقى $\{1, 4, 5, 6\}$.`
+            },
+            {
+                id: 7, section: 1,
+                text: String.raw`لتكن $A, B, C$ مجموعات جزئية من $E$. أي العبارات التالية حول الفرق التناظري $\Delta$ خاطئة؟`,
+                options: [
+                    String.raw`$A \Delta B = B \Delta A$`,
+                    String.raw`$A \Delta (B \Delta C) = (A \Delta B) \Delta C$`,
+                    String.raw`$A \Delta \emptyset = A$`,
+                    String.raw`$A \Delta A = A$`
+                ],
+                correct: 3,
+                explanation: String.raw`عملية الفرق التناظري تبديلية وتجميعية وحياديها $\emptyset$، ولكن $A \Delta A = (A \setminus A) \cup (A \setminus A) = \emptyset$ وليس $A$.`
+            },
+            {
+                id: 8, section: 1,
+                text: String.raw`إذا كانت $A$ مجموعة منتهية بحيث $\operatorname{Card}(A) = 3$، فإن عدد عناصر مجموعة الأجزاء المضاعفة $\operatorname{Card}(\mathcal{P}(\mathcal{P}(A)))$ يساوي:`,
+                options: [
+                    String.raw`$64$`,
+                    String.raw`$256$`,
+                    String.raw`$512$`,
+                    String.raw`$8$`
+                ],
+                correct: 1,
+                explanation: String.raw`أولاً $\operatorname{Card}(\mathcal{P}(A)) = 2^3 = 8$. ثم $\operatorname{Card}(\mathcal{P}(\mathcal{P}(A))) = 2^{\operatorname{Card}(\mathcal{P}(A))} = 2^8 = 256$.`
+            },
+            {
+                id: 9, section: 1,
+                text: String.raw`أيّ من عبارات الاحتواء التالية صحيحة في مجموعة الأعداد الحقيقية $\mathbb{R}$؟`,
+                options: [
+                    String.raw`$\{0, 1\} \subset (0, 1)$`,
+                    String.raw`$\{0, \frac{3}{2}\} \subset [0, 1)$`,
+                    String.raw`$(0, 1) \subset \mathbb{Q}$`,
+                    String.raw`$(0, 1) \subset [0, 1]$`
+                ],
+                correct: 3,
+                explanation: String.raw`المجال المفتوح $(0,1)$ محتوى تماماً في المجال المغلق $[0,1]$. أما $\{0,1\}$ فلا تنتمي أطرافها إلى $(0,1)$، و $\frac{3}{2} \notin [0,1)$، و $(0,1)$ يحوي أعداداً غير نسبية لذا ليس محتوى في $\mathbb{Q}$.`
+            },
+            {
+                id: 10, section: 1,
+                text: String.raw`لتكن $A_n = [2n, 2n+1]$ من أجل $n \in \{1, 2, 3\}$. فإن الاجتماع $\bigcup_{n=1}^{3} A_n$ يساوي:`,
+                options: [
+                    String.raw`$[2, 7]$`,
+                    String.raw`$[2, 3] \cup [4, 5] \cup [6, 7]$`,
+                    String.raw`$\emptyset$`,
+                    String.raw`$[2, 6]$`
+                ],
+                correct: 1,
+                explanation: String.raw`بالتعويض المباشر: $A_1 = [2,3]$، $A_2 = [4,5]$، $A_3 = [6,7]$. وبما أن المجالات منفصلة (مثلاً $3.5$ لا ينتمي لأي منها)، فإن اجتماعها يُكتب $[2,3] \cup [4,5] \cup [6,7]$ ولا يساوي $[2,7]$.`
+            },
+            {
+                id: 11, section: 1,
+                text: String.raw`نعرّف على مجموعة الأعداد الطبيعية $\mathbb{N}^*$ العلاقة الثنائية $R$ وفق: $p \, R \, q \iff p \mid q$ (أي $p$ يقسم $q$). عندئذٍ $R$ هي:`,
+                options: [
+                    String.raw`علاقة ترتيب جزئي`,
+                    String.raw`علاقة ترتيب كلّي`,
+                    String.raw`علاقة تكافؤ`,
+                    String.raw`ليست علاقة ترتيب ولا تكافؤ`
+                ],
+                correct: 0,
+                explanation: String.raw`علاقة القابلية للقسمة على $\mathbb{N}^*$ انعكاسية وتخالفية ومتعدية، فهي علاقة ترتيب. لكنها ليست كلية لأنه يوجد عنصران غير قابلين للمقارنة مثل $2$ و $3$ (لا $2 \mid 3$ ولا $3 \mid 2$)، إذن هي علاقة ترتيب جزئي.`
+            },
+            {
+                id: 12, section: 1,
+                text: String.raw`نعرّف على $\mathbb{N}^2$ علاقة التكافؤ $R$ كما يلي: $(a, b) \, R \, (x, y) \iff a + y = b + x$. أيّ الأزواج التالية ينتمي إلى صف التكافؤ $[(1, 4)]$؟`,
+                options: [
+                    String.raw`$(4, 1)$`,
+                    String.raw`$(3, 6)$`,
+                    String.raw`$(2, 6)$`,
+                    String.raw`$(5, 2)$`
+                ],
+                correct: 1,
+                explanation: String.raw`ينتمي $(a, b)$ إلى $[(1, 4)]$ إذا تحقق $a + 4 = b + 1 \iff b - a = 3$. للزوج $(3, 6)$ نجد $3 + 4 = 7$ و $6 + 1 = 7$، إذن $(3, 6) \in [(1, 4)]$.`
+            },
+
+            // ==================== القسم الثاني (13-24) ====================
+            {
+                id: 13, section: 2,
+                text: String.raw`ليكن $f: A \to B$ تطبيقاً، ولتكن $X_1, X_2 \subseteq A$. أيّ العبارات التالية صحيحة دائماً مهما كان التطبيق $f$؟`,
+                options: [
+                    String.raw`$f(X_1 \cap X_2) = f(X_1) \cap f(X_2)$`,
+                    String.raw`$f(X_1 \cap X_2) \subseteq f(X_1) \cap f(X_2)$`,
+                    String.raw`$f(X_1) \cap f(X_2) \subseteq f(X_1 \cap X_2)$`,
+                    String.raw`$X_1 = f^{-1}(f(X_1))$`
+                ],
+                correct: 1,
+                explanation: String.raw`الصورة المباشرة تحقق دوماً الاحتواء $f(X_1 \cap X_2) \subseteq f(X_1) \cap f(X_2)$، أما المساواة فلا تتحقق في الحالة العامة إلا إذا كان $f$ متبايناً. وكذلك $X_1 \subseteq f^{-1}(f(X_1))$ احتواء فقط في الحالة العامة.`
+            },
+            {
+                id: 14, section: 2,
+                text: String.raw`يكون التطبيق $f: A \to B$ غامراً إذا وفقط إذا تحقّق:`,
+                options: [
+                    String.raw`$\forall X \subseteq A: \; X = f^{-1}(f(X))$`,
+                    String.raw`$\forall Y \subseteq B: \; Y = f(f^{-1}(Y))$`,
+                    String.raw`$\forall X_1, X_2 \subseteq A: \; f(X_1 \cap X_2) = f(X_1) \cap f(X_2)$`,
+                    String.raw`$\forall Y_1, Y_2 \subseteq B: \; f^{-1}(Y_1 \cup Y_2) = f^{-1}(Y_1) \cup f^{-1}(Y_2)$`
+                ],
+                correct: 1,
+                explanation: String.raw`الخاصية المميزة للغمر هي $\forall Y \subseteq B: \; Y = f(f^{-1}(Y))$. بينما الخياران A و C يميزان التباين، والخيار D صحيح لأي تطبيق.`
+            },
+            {
+                id: 15, section: 2,
+                text: String.raw`يكون التطبيق $f: A \to B$ متبايناً إذا وفقط إذا تحقّق:`,
+                options: [
+                    String.raw`$\forall Y \subseteq B: \; f(f^{-1}(Y)) \subseteq Y$`,
+                    String.raw`$\forall Y \subseteq B: \; Y = f(f^{-1}(Y))$`,
+                    String.raw`$\forall X \subseteq A: \; X = f^{-1}(f(X))$`,
+                    String.raw`$\forall X_1, X_2 \subseteq A: \; f(X_1 \cup X_2) = f(X_1) \cup f(X_2)$`
+                ],
+                correct: 2,
+                explanation: String.raw`التطبيق $f$ متباين $\iff \forall X \subseteq A: \; X = f^{-1}(f(X))$ (ويكافئ أيضاً حفظ التقاطع بالصورة المباشرة). أما A و D فهما محققتان دوماً لكل تطبيق.`
+            },
+            {
+                id: 16, section: 2,
+                text: String.raw`ليكن التطبيق $f: \mathbb{R} \to \mathbb{R}$ المعرّف بـ $f(x) = x^2$، ولتكن $X_1 = \{-3, 1\}$ و $X_2 = \{3, 2\}$. فإن $f(X_1 \cap X_2)$ و $f(X_1) \cap f(X_2)$ هما على الترتيب:`,
+                options: [
+                    String.raw`$\{9\}$ و $\{9\}$`,
+                    String.raw`$\emptyset$ و $\{9\}$`,
+                    String.raw`$\emptyset$ و $\emptyset$`,
+                    String.raw`$\{9\}$ و $\emptyset$`
+                ],
+                correct: 1,
+                explanation: String.raw`أولاً $X_1 \cap X_2 = \emptyset$ وبالتالي $f(X_1 \cap X_2) = \emptyset$. ثانياً $f(X_1) = \{9, 1\}$ و $f(X_2) = \{9, 4\}$، فتقاطعهما هو $f(X_1) \cap f(X_2) = \{9\}$.`
+            },
+            {
+                id: 17, section: 2,
+                text: String.raw`للتطبيق $f: \mathbb{R} \to \mathbb{R}, \; f(x) = x^2$، فإن الصورة المباشرة للمجال $[-2, 3]$ هي:`,
+                options: [
+                    String.raw`$[4, 9]$`,
+                    String.raw`$[0, 9]$`,
+                    String.raw`$[-4, 9]$`,
+                    String.raw`$[0, 4]$`
+                ],
+                correct: 1,
+                explanation: String.raw`ننتبه أن المجال $[-2, 3]$ يمر بالصفر $0$ حيث يبلغ المربع $x^2$ أصغر قيمة له وهي $0$، وأكبر قيمة له على المجال هي $3^2 = 9$، إذن $f([-2, 3]) = [0, 9]$.`
+            },
+            {
+                id: 18, section: 2,
+                text: String.raw`للتطبيق $f: \mathbb{R} \to \mathbb{R}, \; f(x) = x^2$، فإن الصورة العكسية $f^{-1}([1, 4])$ تساوي:`,
+                options: [
+                    String.raw`$[1, 2]$`,
+                    String.raw`$[-2, 2]$`,
+                    String.raw`$[-2, -1] \cup [1, 2]$`,
+                    String.raw`$\emptyset$`
+                ],
+                correct: 2,
+                explanation: String.raw`نبحث عن جميع قيم $x \in \mathbb{R}$ التي تحقق $1 \le x^2 \le 4 \iff 1 \le |x| \le 2$، أي $x \in [-2, -1] \cup [1, 2]$.`
+            },
+            {
+                id: 19, section: 2,
+                text: String.raw`ليكن التطبيق $f: \mathbb{R} \to \mathbb{R}$ المعرّف بـ $f(x) = \frac{1}{1 + e^{-x}}$. فإن الصورة العكسية $f^{-1}(\{\frac{1}{2}\})$ تساوي:`,
+                options: [
+                    String.raw`$\{1\}$`,
+                    String.raw`$\{0\}$`,
+                    String.raw`$\{-1\}$`,
+                    String.raw`$\emptyset$`
+                ],
+                correct: 1,
+                explanation: String.raw`نحل المعادلة $\frac{1}{1 + e^{-x}} = \frac{1}{2} \implies 1 + e^{-x} = 2 \implies e^{-x} = 1 \implies -x = 0 \implies x = 0$.`
+            },
+            {
+                id: 20, section: 2,
+                text: String.raw`ليكن التطبيق $f: \mathbb{R}^2 \setminus \{(0,0)\} \to \mathbb{R}^2$ المعرّف بـ $f(x, y) = \left(\frac{x}{\sqrt{x^2+y^2}}, \frac{y}{\sqrt{x^2+y^2}}\right)$. عندئذٍ التطبيق $f$:`,
+                options: [
+                    String.raw`متباين وغامر (تقابل)`,
+                    String.raw`متباين وغير غامر`,
+                    String.raw`غير متباين وغامر`,
+                    String.raw`غير متباين وغير غامر`
+                ],
+                correct: 3,
+                explanation: String.raw`نلاحظ أن $f(1, 0) = (1, 0)$ و $f(2, 0) = (1, 0)$ رغم أن $(1,0) \neq (2,0)$، إذن $f$ غير متباين. كما أن طويلة أي صورة تساوي $1$ دائماً، فمثلاً النقطة $(2, 0) \in \mathbb{R}^2$ ليس لها سابق، إذن $f$ غير غامر أيضاً.`
+            },
+            {
+                id: 21, section: 2,
+                text: String.raw`ليكن التطبيق $f: \mathbb{R} \to [1, +\infty[$ المعرّف بـ $f(x) = 1 + x^2$. عندئذٍ $f$:`,
+                options: [
+                    String.raw`متباين وغامر`,
+                    String.raw`غامر وغير متباين`,
+                    String.raw`متباين وغير غامر`,
+                    String.raw`غير متباين وغير غامر`
+                ],
+                correct: 1,
+                explanation: String.raw`ليس متبايناً لأن $f(2) = f(-2) = 5$. لكنه غامر لأنه لكل $y \in [1, +\infty[$ يوجد $x = \sqrt{y - 1} \in \mathbb{R}$ يحقق $f(x) = y$.`
+            },
+            {
+                id: 22, section: 2,
+                text: String.raw`ليكن التطبيق $f: \mathbb{R} \to \mathbb{R}$ المعرّف بـ $f(x) = 3x - 7$. عندئذٍ $f$:`,
+                options: [
+                    String.raw`تقابل وتقابله العكسي $f^{-1}(y) = \frac{y + 7}{3}$`,
+                    String.raw`تقابل وتقابله العكسي $f^{-1}(y) = \frac{y - 7}{3}$`,
+                    String.raw`متباين وغير غامر`,
+                    String.raw`غامر وغير متباين`
+                ],
+                correct: 0,
+                explanation: String.raw`بوضع $y = 3x - 7$ وعزل $x$ نحصل على حل وحيد لكل $y \in \mathbb{R}$ هو $x = \frac{y + 7}{3}$، إذن $f$ متباين وغامر (تقابل).`
+            },
+            {
+                id: 23, section: 2,
+                text: String.raw`ليكن التابعان $f(x) = x + 2$ و $g(x) = x^2 - 1$ المعرفان على $\mathbb{R}$. فإن صيغة التركيب $(g \circ f)(x)$ هي:`,
+                options: [
+                    String.raw`$x^2 + 1$`,
+                    String.raw`$x^2 + 4x + 3$`,
+                    String.raw`$x^2 + 4x + 5$`,
+                    String.raw`$x^2 + 2x + 1$`
+                ],
+                correct: 1,
+                explanation: String.raw`$(g \circ f)(x) = g(f(x)) = g(x + 2) = (x + 2)^2 - 1 = (x^2 + 4x + 4) - 1 = x^2 + 4x + 3$.`
+            },
+            {
+                id: 24, section: 2,
+                text: String.raw`ليكن التطبيقان $f: A \to B$ و $g: B \to C$. أي العبارات التالية صحيحة دوماً؟`,
+                options: [
+                    String.raw`إذا كان $g \circ f$ متبايناً فإن $g$ متباين`,
+                    String.raw`إذا كان $g \circ f$ غامراً فإن $f$ غامر`,
+                    String.raw`إذا كان $g \circ f$ متبايناً فإن $f$ متباين`,
+                    String.raw`$(g \circ f)^{-1} = f^{-1} \circ g^{-1}$ عند كون $f$ فقط تقابلاً`
+                ],
+                correct: 2,
+                explanation: String.raw`القاعدة الذهبية لتركيب التطبيقات: إذا كان $g \circ f$ متبايناً فإن التطبيق الداخلي ($f$) متباين بالضرورة؛ وإذا كان $g \circ f$ غامراً فإن التطبيق الخارجي ($g$) غامر بالضرورة.`
+            },
+
+            // ==================== القسم الثالث (25-32) ====================
+            {
+                id: 25, section: 3,
+                text: String.raw`وفق الخواص الأساسية لمجموعة الأعداد الطبيعية $(\mathbb{N}, \le)$، أي العبارات التالية صحيحة؟`,
+                options: [
+                    String.raw`كل مجموعة جزئية غير خالية من $\mathbb{N}$ فيها أكبر عنصر`,
+                    String.raw`كل مجموعة جزئية غير خالية من $\mathbb{N}$ فيها أصغر عنصر`,
+                    String.raw`يوجد عدد طبيعي خلَفه يساوي الصفر`,
+                    String.raw`علاقة الترتيب $\le$ في $\mathbb{N}$ هي ترتيب جزئي فقط`
+                ],
+                correct: 1,
+                explanation: String.raw`حسب الخاصة $P_1$ (مبدأ الترتيب الحسن)، كل مجموعة جزئية غير خالية من $\mathbb{N}$ تمتلك أصغر عنصر. أما أكبر عنصر فلا يوجد إلا إذا كانت محدودة من الأعلى (لها عنصر راجح).`
+            },
+            {
+                id: 26, section: 3,
+                text: String.raw`باستخدام مبدأ الاستقراء الرياضي، فإن المجموع $\sum_{k=1}^{n} k^2 = 1^2 + 2^2 + \dots + n^2$ لكل $n \in \mathbb{N}^*$ يساوي:`,
+                options: [
+                    String.raw`$\frac{n(n+1)}{2}$`,
+                    String.raw`$\frac{n(n+1)(2n+1)}{6}$`,
+                    String.raw`$\left(\frac{n(n+1)}{2}\right)^2$`,
+                    String.raw`$\frac{n(n-1)(2n-1)}{6}$`
+                ],
+                correct: 1,
+                explanation: String.raw`الصيغة الشهيرة المثبتة بالتدريج لمجموع المربعات هي $\frac{n(n+1)(2n+1)}{6}$ (يمكن التحقق سريعاً عند $n=2$: $1^2+2^2=5$ و $\frac{2\cdot 3 \cdot 5}{6} = 5$).`
+            },
+            {
+                id: 27, section: 3,
+                text: String.raw`لكل عدد طبيعي $n \ge 1$، فإن قيمة المجموع $\sum_{k=1}^{n} C_n^k$ تساوي:`,
+                options: [
+                    String.raw`$2^n$`,
+                    String.raw`$2^n - 1$`,
+                    String.raw`$2^{n-1}$`,
+                    String.raw`$n!$`
+                ],
+                correct: 1,
+                explanation: String.raw`من دستور ثنائي الحد نعلم أن $\sum_{k=0}^{n} C_n^k = (1+1)^n = 2^n$. ولأن المجموع المطلوب يبدأ من $k=1$ (استُبعد الحد $C_n^0 = 1$) فإن الناتج هو $2^n - 1$.`
+            },
+            {
+                id: 28, section: 3,
+                text: String.raw`إذا كانت $E$ و $G$ مجموعتين منتهيتين بحيث $\operatorname{Card}(E) = 4$ و $\operatorname{Card}(G) = 3$، فإن عدد التطبيقات الكلي من $E$ إلى $G$ يساوي:`,
+                options: [
+                    String.raw`$64$`,
+                    String.raw`$81$`,
+                    String.raw`$12$`,
+                    String.raw`$24$`
+                ],
+                correct: 1,
+                explanation: String.raw`عدد التطبيقات من $E$ إلى $G$ هو $\operatorname{Card}(G)^{\operatorname{Card}(E)} = p^n = 3^4 = 81$.`
+            },
+            {
+                id: 29, section: 3,
+                text: String.raw`إذا كانت $\operatorname{Card}(E) = 3$ و $\operatorname{Card}(G) = 5$، فإن عدد التطبيقات المتباينة من $E$ إلى $G$ يساوي:`,
+                options: [
+                    String.raw`$10$`,
+                    String.raw`$60$`,
+                    String.raw`$125$`,
+                    String.raw`$243$`
+                ],
+                correct: 1,
+                explanation: String.raw`عدد التطبيقات المتباينة من مجموعة ذات $n=3$ عناصر إلى مجموعة ذات $p=5$ عناصر يساوي التراتيب $A_5^3 = \frac{5!}{(5-3)!} = 5 \times 4 \times 3 = 60$.`
+            },
+            {
+                id: 30, section: 3,
+                text: String.raw`إذا كانت $E$ مجموعة منتهية عدد عناصرها $6$، فإن عدد أجزاء $E$ التي يحوي كل منها عنصرين تماماً يساوي:`,
+                options: [
+                    String.raw`$30$`,
+                    String.raw`$15$`,
+                    String.raw`$12$`,
+                    String.raw`$36$`
+                ],
+                correct: 1,
+                explanation: String.raw`عدد الأجزاء ذات $k$ عنصراً من مجموعة ذات $n$ عنصراً يساوي التوافيق $C_n^k$. هنا $C_6^2 = \frac{6 \times 5}{2 \times 1} = 15$.`
+            },
+            {
+                id: 31, section: 3,
+                text: String.raw`من أجل أي عددين طبيعيين $1 \le k \le n$، أيّ العلاقات التالية في التوافيق صحيحة؟`,
+                options: [
+                    String.raw`$C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$`,
+                    String.raw`$C_{n-1}^{k-1} + C_{n-1}^k = C_n^{k+1}$`,
+                    String.raw`$C_n^k = \frac{n!}{k!}$`,
+                    String.raw`$C_n^k = 1$ عندما $k > n$`
+                ],
+                correct: 0,
+                explanation: String.raw`العلاقة $C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$ هي علاقة باسكال الشهيرة. وتذكّر أن $C_n^k = 0$ عندما $k > n$.`
+            },
+            {
+                id: 32, section: 3,
+                text: String.raw`أيّ المجموعات التالية هي مجموعة غير قابلة للعد؟`,
+                options: [
+                    String.raw`$\mathbb{Z}$`,
+                    String.raw`$\mathbb{Q}$`,
+                    String.raw`$\mathbb{N} \times \mathbb{N}$`,
+                    String.raw`$\mathbb{R}$`
+                ],
+                correct: 3,
+                explanation: String.raw`المجموعات $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{N}\times\mathbb{N}$ كلها مجموعات قابلة للعد (يوجد تقابل بينها وبين $\mathbb{N}$)، بينما مجموعة الأعداد الحقيقية $\mathbb{R}$ غير قابلة للعد.`
+            },
+
+            // ==================== القسم الرابع (33-46) ====================
+            {
+                id: 33, section: 4,
+                text: String.raw`نعرّف على $\mathbb{Z}$ قانون التشكيل الداخلي $*$ وفق: $x * y = x + y - 5$. فإن البنية $(\mathbb{Z}, *)$ زمرة عنصرها الحيادي $e$ هو:`,
+                options: [
+                    String.raw`$0$`,
+                    String.raw`$-5$`,
+                    String.raw`$5$`,
+                    String.raw`$1$`
+                ],
+                correct: 2,
+                explanation: String.raw`لإيجاد الحيادي نكتب $x * e = x \implies x + e - 5 = x \implies e = 5$.`
+            },
+            {
+                id: 34, section: 4,
+                text: String.raw`في زمرة عامة (غير تبديلية بالضرورة) $(G, *)$، نظير العنصر $(a * b^{-1})$ هو:`,
+                options: [
+                    String.raw`$a^{-1} * b$`,
+                    String.raw`$b * a^{-1}$`,
+                    String.raw`$a^{-1} * b^{-1}$`,
+                    String.raw`$b^{-1} * a$`
+                ],
+                correct: 1,
+                explanation: String.raw`حسب قاعدة نظير الجداء في الزمر $(x * y)^{-1} = y^{-1} * x^{-1}$، نجد $(a * b^{-1})^{-1} = (b^{-1})^{-1} * a^{-1} = b * a^{-1}$.`
+            },
+            {
+                id: 35, section: 4,
+                text: String.raw`نعرّف على $G = \mathbb{R}^2 \setminus \{(0,0)\}$ قانون التشكيل $(x, y) * (x', y') = (xx' - yy', \; xy' + x'y)$. عندئذٍ نظير العنصر $(a, b)$ في الزمرة $(G, *)$ هو:`,
+                options: [
+                    String.raw`$\left(\frac{a}{a^2+b^2}, \; \frac{b}{a^2+b^2}\right)$`,
+                    String.raw`$\left(\frac{-a}{a^2+b^2}, \; \frac{b}{a^2+b^2}\right)$`,
+                    String.raw`$\left(\frac{a}{a^2+b^2}, \; \frac{-b}{a^2+b^2}\right)$`,
+                    String.raw`$\left(\frac{-a}{a^2+b^2}, \; \frac{-b}{a^2+b^2}\right)$`
+                ],
+                correct: 2,
+                explanation: String.raw`هذه الزمرة تشاكل تقابلياً زمرة الأعداد العقدية غير المعدومة $(\mathbb{C}^*, \cdot)$ بالحيادي $(1, 0)$. ونظير العدد العقدي $z = a + ib$ هو $\frac{1}{a+ib} = \frac{a - ib}{a^2 + b^2} = \left(\frac{a}{a^2+b^2}, \frac{-b}{a^2+b^2}\right)$.`
+            },
+            {
+                id: 36, section: 4,
+                text: String.raw`في الزمرة $(\mathbb{Z}, +)$، إذا كان $a\mathbb{Z} = 6\mathbb{Z} + 10\mathbb{Z}$ و $b\mathbb{Z} = 6\mathbb{Z} \cap 10\mathbb{Z}$ (حيث $a, b > 0$)، فإن:`,
+                options: [
+                    String.raw`$a = 60 \land b = 2$`,
+                    String.raw`$a = 2 \land b = 30$`,
+                    String.raw`$a = 30 \land b = 2$`,
+                    String.raw`$a = 2 \land b = 60$`
+                ],
+                correct: 1,
+                explanation: String.raw`جمع زمرتين جزئيتين في $\mathbb{Z}$ يعطي القاسم المشترك الأكبر: $a = \gcd(6, 10) = 2$. وتقاطعهما يعطي المضاعف المشترك الأصغر: $b = \operatorname{lcm}(6, 10) = \frac{6 \times 10}{2} = 30$.`
+            },
+            {
+                id: 37, section: 4,
+                text: String.raw`لنتأمل الزمرة $(\mathbb{Z}, +)$، ولتكن $E = 3\mathbb{Z} \cup 7\mathbb{Z}$. فإن:`,
+                options: [
+                    String.raw`$E$ زمرة جزئية في زمرة الأعداد الصحيحة`,
+                    String.raw`$E$ ليست زمرة جزئية؛ إذ إنها ليست مغلقة بالنسبة للنظير`,
+                    String.raw`$E$ ليست زمرة جزئية؛ إذ إنها لا تمتلك المحايد`,
+                    String.raw`$E$ ليست زمرة جزئية؛ إذ إنها ليست مغلقة بالنسبة للجمع`
+                ],
+                correct: 3,
+                explanation: String.raw`نلاحظ أن $3 \in E$ و $7 \in E$، لكن مجموعهما $3 + 7 = 10$ لا يقبل القسمة لا على $3$ ولا على $7$، أي $10 \notin E$. إذن $E$ ليست مغلقة بالنسبة للجمع.`
+            },
+            {
+                id: 38, section: 4,
+                text: String.raw`في الزمرة $(\mathbb{Z}, +)$، لتكن $E = 3\mathbb{Z} \cup 9\mathbb{Z}$. فإن:`,
+                options: [
+                    String.raw`$E$ زمرة جزئية وتساوي $3\mathbb{Z}$`,
+                    String.raw`$E$ زمرة جزئية وتساوي $9\mathbb{Z}$`,
+                    String.raw`$E$ ليست زمرة جزئية لأنها غير مغلقة بالجمع`,
+                    String.raw`$E$ زمرة جزئية وتساوي $27\mathbb{Z}$`
+                ],
+                correct: 0,
+                explanation: String.raw`لأن كل مضاعف للعدد $9$ هو مضاعف للعدد $3$، لدينا الاحتواء $9\mathbb{Z} \subseteq 3\mathbb{Z}$. وبالتالي $3\mathbb{Z} \cup 9\mathbb{Z} = 3\mathbb{Z}$، وهي زمرة جزئية.`
+            },
+            {
+                id: 39, section: 4,
+                text: String.raw`في الزمرة $(\mathbb{Z}, +)$، لتكن $X = \{0, 12, 18\}$. فإن الزمرة الجزئية المولَّدة $\langle X \rangle$ تساوي:`,
+                options: [
+                    String.raw`$36\mathbb{Z}$`,
+                    String.raw`$6\mathbb{Z}$`,
+                    String.raw`$\{0, 6, 12, 18\}$`,
+                    String.raw`$\mathbb{Z}$`
+                ],
+                correct: 1,
+                explanation: String.raw`في $(\mathbb{Z}, +)$ نطبق القانون $\langle X \rangle = d\mathbb{Z}$ حيث $d = \gcd$ للعناصر غير الصفرية في $X$. هنا $\gcd(12, 18) = 6$، إذن $\langle X \rangle = 6\mathbb{Z}$.`
+            },
+            {
+                id: 40, section: 4,
+                text: String.raw`في الزمرة الجمعية $(\mathbb{Z}_{15}, +)$، الزمرة الجزئية المولَّدة بالعنصر $[3]$ (أي $\langle 3 \rangle$) هي:`,
+                options: [
+                    String.raw`$\{0, 3, 6, 9\}$`,
+                    String.raw`$\{0, 1, 2, 3, 4\}$`,
+                    String.raw`$\{0, 3, 6, 9, 12\}$`,
+                    String.raw`$\{0, 3, 6, 12\}$`
+                ],
+                correct: 2,
+                explanation: String.raw`عدد عناصر $\langle 3 \rangle$ في $\mathbb{Z}_{15}$ هو $\frac{15}{\gcd(15, 3)} = \frac{15}{3} = 5$ عناصر، وبجمع $3$ مراراً نجد $\{0, 3, 6, 9, 12\}$.`
+            },
+            {
+                id: 41, section: 4,
+                text: String.raw`في الزمرة $(\mathbb{Z}_{12}, +)$، رتبة العنصر $[8]$ ونظيره الجمعي هما على الترتيب:`,
+                options: [
+                    String.raw`الرتبة $3$ والنظير $[4]$`,
+                    String.raw`الرتبة $4$ والنظير $[4]$`,
+                    String.raw`الرتبة $3$ والنظير $[8]$`,
+                    String.raw`الرتبة $6$ والنظير $[4]$`
+                ],
+                correct: 0,
+                explanation: String.raw`رتبة العنصر $a$ في $\mathbb{Z}_n$ هي $\frac{n}{\gcd(n, a)} = \frac{12}{\gcd(12, 8)} = \frac{12}{4} = 3$ (لأن $8+8+8 = 24 \equiv 0 \pmod{12}$). ونظيره الجمعي هو $12 - 8 = 4$.`
+            },
+            {
+                id: 42, section: 4,
+                text: String.raw`لتكن $G$ زمرة منتهية رتبتها عدد أولي $p > 2$، وليكن $a \in G$ عنصراً مغايراً للحيادي $e$. عندئذٍ الزمرة الدورية المولَّدة بـ $a$ (أي $\langle a \rangle$) هي:`,
+                options: [
+                    String.raw`$G$`,
+                    String.raw`$\{e, a\}$`,
+                    String.raw`$\{e, a, a^2\}$`,
+                    String.raw`$\{e\}$`
+                ],
+                correct: 0,
+                explanation: String.raw`حسب مبرهنة لاغرانج، رتبة أي زمرة جزئية تقسم رتبة $G$ (العدد الأولي $p$). وبما أن قواسم $p$ هي فقط $1$ و $p$، ولأن $a \neq e$ فإن رتبة $\langle a \rangle$ لا تساوي $1$، فتساوي $p$ وبالتالي $\langle a \rangle = G$.`
+            },
+            {
+                id: 43, section: 4,
+                text: String.raw`في زمرة جذور الواحد من المرتبة الرابعة $(U_4, \cdot)$ حيث $U_4 = \{1, -1, i, -i\}$، أيّ العبارات التالية صحيحة؟`,
+                options: [
+                    String.raw`رتبة العنصر $(-1)$ تساوي $4$`,
+                    String.raw`العنصر $(-1)$ مولّد للزمرة $U_4$`,
+                    String.raw`الزمرة $U_4$ دورية ومولّداها هما $i$ و $-i$`,
+                    String.raw`الزمرة $U_4$ غير تبديلية`
+                ],
+                correct: 2,
+                explanation: String.raw`لدينا $i^1=i, i^2=-1, i^3=-i, i^4=1$ (وكذلك لـ $-i$)، إذن $U_4$ دورية ومولّداها $i$ و $-i$. أما $(-1)$ فرتبته $2$ فقط لأن $(-1)^2=1$.`
+            },
+            {
+                id: 44, section: 4,
+                text: String.raw`ليكن $f: (G, *) \to (H, \star)$ تشاكلاً زمرياً. يكون التشاكل $f$ متبايناً إذا وفقط إذا كان:`,
+                options: [
+                    String.raw`$\operatorname{Im} f = H$`,
+                    String.raw`$\ker f = \{e_G\}$`,
+                    String.raw`$\ker f = G$`,
+                    String.raw`$f(e_G) = e_H$`
+                ],
+                correct: 1,
+                explanation: String.raw`القاعدة الأساسية للتشاكلات الزمرية: $f$ متباين $\iff \ker f = \{e_G\}$. (أما $f(e_G) = e_H$ فمحققة دائماً لكل تشاكل زمري، و $\operatorname{Im} f = H$ شرط الغمر).`
+            },
+            {
+                id: 45, section: 4,
+                text: String.raw`ليكن التشاكل الزمري $f: (\mathbb{Z}, +) \to (\{1, -1, i, -i\}, \cdot)$ المعرّف بالعلاقة $f(n) = i^n$. عندئذٍ نواة التشاكل $\ker f$ وصورة الزمرة الجزئية $f(2\mathbb{Z})$ هما على الترتيب:`,
+                options: [
+                    String.raw`$2\mathbb{Z}$ و $\{1\}$`,
+                    String.raw`$4\mathbb{Z}$ و $\{1, -1\}$`,
+                    String.raw`$4\mathbb{Z}$ و $\{1, i\}$`,
+                    String.raw`$2\mathbb{Z}$ و $\{1, -1\}$`
+                ],
+                correct: 1,
+                explanation: String.raw`النواة هي $\ker f = \{n \in \mathbb{Z} : i^n = 1\} = 4\mathbb{Z}$. وللأعداد الزوجية $2k$ نجد $f(2k) = i^{2k} = (-1)^k \in \{1, -1\}$، إذن $f(2\mathbb{Z}) = \{1, -1\}$.`
+            },
+            {
+                id: 46, section: 4,
+                text: String.raw`نعتبر في زمرة التباديل $(S_7, \circ)$ التبديل $\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ 3 & 5 & 4 & 1 & 6 & 7 & 2 \end{pmatrix}$. عندئذٍ رتبة التبديل $\sigma$ وزوجيته هما:`,
+                options: [
+                    String.raw`الرتبة $12$ وهو تبديل فردي`,
+                    String.raw`الرتبة $12$ وهو تبديل زوجي`,
+                    String.raw`الرتبة $7$ وهو تبديل فردي`,
+                    String.raw`الرتبة $6$ وهو تبديل زوجي`
+                ],
+                correct: 0,
+                explanation: String.raw`نحلل $\sigma$ إلى دورات ذات حوامل منفصلة: $\sigma = (1\;3\;4)(2\;5\;6\;7)$. طول الدورة الأولى $3$ (تحلّل إلى $3-1=2$ مناقلة) وطول الثانية $4$ (تحلّل إلى $4-1=3$ مناقلات). مجموع المناقلات $2 + 3 = 5$ (فردي)، إذن $\sigma$ تبديل فردي. ورتبته هي $\operatorname{lcm}(3, 4) = 12$.`
+            },
+
+            // ==================== القسم الخامس (47-60) ====================
+            {
+                id: 47, section: 5,
+                text: String.raw`تكون الحلقة التبديلية $(\mathbb{Z}_n, +, \cdot)$ تامة (وحقلاً)؛ إحدى القيم الممكنة لـ $n$ هي:`,
+                options: [
+                    String.raw`$n = 12$`,
+                    String.raw`$n = 15$`,
+                    String.raw`$n = 13$`,
+                    String.raw`$n = 21$`
+                ],
+                correct: 2,
+                explanation: String.raw`الحلقة $(\mathbb{Z}_n, +, \cdot)$ تامة (وحقل) إذا وفقط إذا كان $n$ عدداً أولياً. من بين الخيارات العدد الأولي الوحيد هو $n = 13$.`
+            },
+            {
+                id: 48, section: 5,
+                text: String.raw`مجموعة العناصر القلوبة (القابلة للعكس بالنسبة للضرب) في الحلقة $(\mathbb{Z}_{10}, +, \cdot)$ هي:`,
+                options: [
+                    String.raw`$\{[1], [3], [7], [9]\}$`,
+                    String.raw`$\{[1], [2], [5], [9]\}$`,
+                    String.raw`$\{[1], [3], [5], [7], [9]\}$`,
+                    String.raw`$\{[1], [9]\}$`
+                ],
+                correct: 0,
+                explanation: String.raw`العنصر $[a] \in \mathbb{Z}_{10}$ قلوب إذا وفقط إذا كان $\gcd(a, 10) = 1$. الأعداد الأصغر من $10$ والأولية مع $10$ هي فقط $1, 3, 7, 9$ (لأن $2,4,6,8$ تقبل القسمة على $2$، و $5$ يقبل القسمة على $5$).`
+            },
+            {
+                id: 49, section: 5,
+                text: String.raw`ما هو النظير الضربي للعنصر $[4]$ في الحقل $(\mathbb{Z}_{11}, +, \cdot)$؟`,
+                options: [
+                    String.raw`$[7]$`,
+                    String.raw`$[3]$`,
+                    String.raw`$[8]$`,
+                    String.raw`$[2]$`
+                ],
+                correct: 1,
+                explanation: String.raw`نبحث عن $x \in \mathbb{Z}_{11}$ بحيث $4x \equiv 1 \pmod{11}$. بالتجريب نجد $4 \times 3 = 12 \equiv 1 \pmod{11}$، إذن $[4]^{-1} = [3]$.`
+            },
+            {
+                id: 50, section: 5,
+                text: String.raw`أيّ الحلقات التالية تحوي قواسم غير معدومة للصفر؟`,
+                options: [
+                    String.raw`$(\mathbb{Z}_5, +, \cdot)$`,
+                    String.raw`$(\mathbb{Z}_7, +, \cdot)$`,
+                    String.raw`$(\mathbb{Z}_9, +, \cdot)$`,
+                    String.raw`$(\mathbb{Z}_{11}, +, \cdot)$`
+                ],
+                correct: 2,
+                explanation: String.raw`في $\mathbb{Z}_9$ العدد $9$ ليس أولياً، ونلاحظ أن $[3] \neq [0]$ لكن $[3] \cdot [3] = [9] = [0]$، فهي تحوي قواسم للصفر (وليست تامة). أما $5, 7, 11$ فأعداد أولية.`
+            },
+            {
+                id: 51, section: 5,
+                text: String.raw`باقي القسمة الإقليدية للعدد $(-37)$ على العدد $6$ يساوي:`,
+                options: [
+                    String.raw`$-1$`,
+                    String.raw`$1$`,
+                    String.raw`$5$`,
+                    String.raw`$-5$`
+                ],
+                correct: 2,
+                explanation: String.raw`الباقي في القسمة الإقليدية يجب أن يحقق $0 \le r < 6$. نقسم $37$ على $6$ فنجد الباقي $1$، ثم نطرحه من $6$: $r = 6 - 1 = 5$. للتحقق: $-37 = 6(-7) + 5 = -42 + 5$.`
+            },
+            {
+                id: 52, section: 5,
+                text: String.raw`باقي قسمة العدد $10^{2026}$ على العدد $3$ يساوي:`,
+                options: [
+                    String.raw`$0$`,
+                    String.raw`$1$`,
+                    String.raw`$2$`,
+                    String.raw`$3$`
+                ],
+                correct: 1,
+                explanation: String.raw`بما أن $10 \equiv 1 \pmod 3$، فبرفع الطرفين للأس $2026$ نحصل على $10^{2026} \equiv 1^{2026} = 1 \pmod 3$.`
+            },
+            {
+                id: 53, section: 5,
+                text: String.raw`إذا كان لدينا $\forall a \in \mathbb{Z}, \; a^p \equiv a \pmod p$، عندئذٍ إحدى القيم الممكنة للعدد $p$ هي:`,
+                options: [
+                    String.raw`$p = 4$`,
+                    String.raw`$p = 6$`,
+                    String.raw`$p = 7$`,
+                    String.raw`$p = 9$`
+                ],
+                correct: 2,
+                explanation: String.raw`حسب مبرهنة فيرما الصغرى، تتحقق هذه العلاقة لكل عدد صحيح $a$ عندما يكون $p$ عدداً أولياً، والخيار الأولي الوحيد هو $p = 7$.`
+            },
+            {
+                id: 54, section: 5,
+                text: String.raw`ليكن $a = 2541$ و $b = 979$، بفرض أن $\gcd(a, b)$ القاسم المشترك الأعظم للعددين $a$ و $b$، وبفرض $r_0 = 2541$ و $r_1 = 979$. عندئذٍ باستخدام خوارزمية إقليدس يكون:`,
+                options: [
+                    String.raw`$\gcd(a, b) = 13 \land r_4 = 396$`,
+                    String.raw`$\gcd(a, b) = 11 \land r_4 = 396$`,
+                    String.raw`$\gcd(a, b) = 13 \land r_4 = 187$`,
+                    String.raw`$\gcd(a, b) = 11 \land r_4 = 187$`
+                ],
+                correct: 3,
+                explanation: String.raw`بتطبيق خوارزمية إقليدس:<br>
+                $r_0 = 2541, \; r_1 = 979$<br>
+                $2541 = 979 \times 2 + 583 \implies r_2 = 583$<br>
+                $979 = 583 \times 1 + 396 \implies r_3 = 396$<br>
+                $583 = 396 \times 1 + 187 \implies r_4 = 187$<br>
+                $396 = 187 \times 2 + 22 \implies r_5 = 22$<br>
+                $187 = 22 \times 8 + 11 \implies r_6 = 11$<br>
+                $22 = 11 \times 2 + 0$<br>
+                إذن $\gcd(a, b) = 11$ و $r_4 = 187$.`
+            },
+            {
+                id: 55, section: 5,
+                text: String.raw`ليكن لدينا العددان $a = 60809$ و $b = 58483$. نبحث عن $d = \gcd(a, b)$ وفق خوارزمية إقليدس بفرض $r_0 = 60809$ و $r_1 = 58483$. عندئذٍ يكون:`,
+                options: [
+                    String.raw`$d = 1 \land r_3 = 333$`,
+                    String.raw`$d = 3 \land r_3 = 333$`,
+                    String.raw`$d = 1 \land r_3 = 2326$`,
+                    String.raw`$d = 5 \land r_3 = 328$`
+                ],
+                correct: 0,
+                explanation: String.raw`خطوات إقليدس:<br>
+                $r_0 = 60809, \; r_1 = 58483$<br>
+                $60809 = 58483 \times 1 + 2326 \implies r_2 = 2326$<br>
+                $58483 = 2326 \times 25 + 333 \implies r_3 = 333$<br>
+                $2326 = 333 \times 6 + 328 \implies r_4 = 328$<br>
+                $333 = 328 \times 1 + 5 \implies r_5 = 5$<br>
+                $328 = 5 \times 65 + 3 \implies r_6 = 3$<br>
+                $5 = 3 \times 1 + 2 \implies r_7 = 2$<br>
+                $3 = 2 \times 1 + 1 \implies r_8 = 1$<br>
+                إذن $d = 1$ و $r_3 = 333$.`
+            },
+            {
+                id: 56, section: 5,
+                text: String.raw`ليكن $a = 1071$ و $b = 462$، بفرض $r_0 = 1071$ و $r_1 = 462$. عندئذٍ باستخدام خوارزمية إقليدس يكون:`,
+                options: [
+                    String.raw`$\gcd(a, b) = 21 \land r_3 = 147$`,
+                    String.raw`$\gcd(a, b) = 7 \land r_3 = 21$`,
+                    String.raw`$\gcd(a, b) = 21 \land r_3 = 21$`,
+                    String.raw`$\gcd(a, b) = 147 \land r_3 = 21$`
+                ],
+                correct: 2,
+                explanation: String.raw`خطوات إقليدس:<br>
+                $r_0 = 1071, \; r_1 = 462$<br>
+                $1071 = 462 \times 2 + 147 \implies r_2 = 147$<br>
+                $462 = 147 \times 3 + 21 \implies r_3 = 21$<br>
+                $147 = 21 \times 7 + 0 \implies r_4 = 0$<br>
+                إذن $\gcd(a, b) = 21$ و $r_3 = 21$.`
+            },
+            {
+                id: 57, section: 5,
+                text: String.raw`وفق مبرهنة بيزو، أيّ الثنائيات $(u, v)$ التالية تمثّل ثنائية بيزو للعددين $a = 23$ و $b = 7$ بحيث $23u + 7v = 1$؟`,
+                options: [
+                    String.raw`$(u, v) = (3, -10)$`,
+                    String.raw`$(u, v) = (-3, 10)$`,
+                    String.raw`$(u, v) = (-2, 7)$`,
+                    String.raw`$(u, v) = (4, -13)$`
+                ],
+                correct: 1,
+                explanation: String.raw`من إقليدس: $23 = 7(3) + 2$ و $7 = 2(3) + 1$. بالتعويض العكسي: $1 = 7 - 3(2) = 7 - 3(23 - 3\cdot 7) = -3(23) + 10(7)$. وبالتعويض المباشر: $23(-3) + 7(10) = -69 + 70 = 1$.`
+            },
+            {
+                id: 58, section: 5,
+                text: String.raw`باستخدام خوارزمية إقليدس الموسّعة للعددين $a = 140$ و $b = 87$، فإن ثنائية بيزو $(u, v)$ التي تحقق $140u + 87v = 1$ هي:`,
+                options: [
+                    String.raw`$(u, v) = (-23, 37)$`,
+                    String.raw`$(u, v) = (23, -37)$`,
+                    String.raw`$(u, v) = (-18, 29)$`,
+                    String.raw`$(u, v) = (5, -8)$`
+                ],
+                correct: 1,
+                explanation: String.raw`باستخدام جدول إقليدس الموسّع أو التعويض المباشر للتحقق: $140(23) + 87(-37) = 3220 - 3219 = 1$. (بينما $(-18, 29)$ تعطي $3$ و $(5, -8)$ تعطي $4$).`
+            },
+            {
+                id: 59, section: 5,
+                text: String.raw`إذا كان $a, b, c \in \mathbb{Z}$ بحيث $a \mid bc$ وكان $\gcd(a, b) = 1$، عندئذٍ وفق مبرهنة غاوص نستنتج بالضرورة أن:`,
+                options: [
+                    String.raw`$a \mid b$`,
+                    String.raw`$a \mid c$`,
+                    String.raw`$b \mid c$`,
+                    String.raw`$\gcd(a, c) = 1$`
+                ],
+                correct: 1,
+                explanation: String.raw`تنص مبرهنة غاوص (Gauss's Lemma) على أنه إذا قسم العدد الصحيح $a$ جداء عددين $bc$ وكان $a$ أولياً مع $b$ ($\gcd(a,b)=1$)، فإن $a$ يقسم $c$ بالضرورة.`
+            },
+            {
+                id: 60, section: 5,
+                text: String.raw`ليكن $f: (A, +, \cdot) \to (B, +, \cdot)$ تشاكلاً حلقياً بين حلقتين تبديليتين بواحد. أيّ العبارات التالية صحيحة؟`,
+                options: [
+                    String.raw`$\ker f$ ليس بالضرورة مثالياً في $A$`,
+                    String.raw`الصورة العكسية لأي مثالي $I$ في $B$ هي مثالي في $A$، ويكون $f$ متبايناً $\iff \ker f = \{0_A\}$`,
+                    String.raw`$f(1_A) = 0_B$ دوماً`,
+                    String.raw`كل مثالي في حلقة الأعداد الصحيحة $\mathbb{Z}$ ليس رئيسياً`
+                ],
+                correct: 1,
+                explanation: String.raw`حسب مبرهنة التشاكلات الحلقية، الصورة العكسية لأي مثالي في $B$ هي مثالي في $A$ (وبخاصة $\ker f = f^{-1}(\{0_B\})$ مثالي في $A$)، ويكون $f$ متبايناً إذا وفقط إذا كان $\ker f = \{0_A\}$. كما أن $\mathbb{Z}$ حلقة رئيسية كل مثالي فيها من الشكل $n\mathbb{Z}$.`
+            }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        let activeQuestions = [];
+        let userAnswers = {}; // { questionId: selectedIndex }
+        let currentIndex = 0;
+        let viewMode = 'single'; // 'single' or 'all'
+        let timerMode = 'countdown'; // 'countdown' or 'stopwatch'
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        const TOTAL_COUNTDOWN_SECONDS = 90 * 60; // 90 minutes
+
+        // =========================================================================
+        // 3. KATEX RENDERING HELPER
+        // =========================================================================
+        function renderMath(container) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(container || document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function getSectionName(secId) {
+            const sec = SECTIONS.find(s => s.id === secId);
+            return sec ? sec.name : '';
+        }
+
+        // =========================================================================
+        // 4. EXAM LIFECYCLE
+        // =========================================================================
+        function startExam() {
+            const shouldShuffle = document.getElementById('shuffleToggle').checked;
+            timerMode = document.getElementById('timerModeSelect').value;
+
+            activeQuestions = [...QUESTIONS_DATA];
+            if (shouldShuffle) {
+                for (let i = activeQuestions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+                }
+            }
+
+            userAnswers = {};
+            currentIndex = 0;
+            secondsElapsed = 0;
+            viewMode = 'single';
+
+            // UI transitions
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('examToolbar').classList.remove('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+
+            document.getElementById('toggleViewBtn').textContent = 'عرض جميع الأسئلة';
+            updateProgressUI();
+            renderNavigator();
+            renderQuestions();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+                if (timerMode === 'countdown' && secondsElapsed >= TOTAL_COUNTDOWN_SECONDS) {
+                    clearInterval(timerInterval);
+                    confirmSubmitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            let secs = timerMode === 'countdown'
+                ? Math.max(0, TOTAL_COUNTDOWN_SECONDS - secondsElapsed)
+                : secondsElapsed;
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+            if (timerMode === 'countdown' && secs <= 300) {
+                display.classList.add('text-[#dc2626]');
+            } else {
+                display.classList.remove('text-[#dc2626]');
+            }
+        }
+
+        function formatDuration(totalSecs) {
+            const mins = Math.floor(totalSecs / 60);
+            const secs = totalSecs % 60;
+            return `${mins} دقيقة و ${secs} ثانية`;
+        }
+
+        // =========================================================================
+        // 5. RENDERING QUESTIONS & NAVIGATOR
+        // =========================================================================
+        function buildQuestionCardHTML(q, displayNumber) {
+            const selected = userAnswers[q.id];
+            const optionsHTML = q.options.map((optText, idx) => {
+                const isSelected = selected === idx;
+                return `
+                    <button type="button"
+                        onclick="selectOption(${q.id}, ${idx}, ${displayNumber - 1})"
+                        class="option-card w-full text-right p-3.5 sm:p-4 rounded-xl border-2 ${isSelected ? 'selected' : 'border-slate-200 bg-white'} flex items-center gap-3.5 cursor-pointer">
+                        <span class="option-letter w-8 h-8 rounded-lg border-2 ${isSelected ? 'border-[#1e3a8a] bg-[#1e3a8a] text-white' : 'border-slate-300 bg-slate-50 text-slate-700'} flex items-center justify-center font-bold text-sm shrink-0">
+                            ${LETTERS[idx]}
+                        </span>
+                        <span class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed flex-1">${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <article id="q-card-${displayNumber}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0f172a] text-white text-xs sm:text-sm font-bold">
+                            السؤال ${displayNumber} من 60
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                            ${getSectionName(q.section)}
+                        </span>
+                    </div>
+                    <div class="text-slate-900 text-base sm:text-lg font-bold leading-loose mb-5">
+                        ${q.text}
+                    </div>
+                    <div class="space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const pagination = document.getElementById('paginationControls');
+            const allSubmit = document.getElementById('allModeSubmitWrap');
+
+            if (viewMode === 'single') {
+                const q = activeQuestions[currentIndex];
+                container.innerHTML = buildQuestionCardHTML(q, currentIndex + 1);
+                pagination.classList.remove('hidden');
+                allSubmit.classList.add('hidden');
+
+                document.getElementById('pageIndicator').textContent = `سؤال ${currentIndex + 1} من ${activeQuestions.length}`;
+                document.getElementById('prevBtn').disabled = currentIndex === 0;
+                document.getElementById('nextBtn').disabled = currentIndex === activeQuestions.length - 1;
+            } else {
+                container.innerHTML = activeQuestions.map((q, idx) => buildQuestionCardHTML(q, idx + 1)).join('');
+                pagination.classList.add('hidden');
+                allSubmit.classList.remove('hidden');
+            }
+
+            renderMath(container);
+        }
+
+        function selectOption(questionId, optionIndex, arrayIndex) {
+            userAnswers[questionId] = optionIndex;
+            updateProgressUI();
+            renderNavigator();
+
+            if (viewMode === 'single') {
+                renderQuestions();
+            } else {
+                // Re-render only that specific card to avoid losing scroll position
+                const cardEl = document.getElementById(`q-card-${arrayIndex + 1}`);
+                if (cardEl) {
+                    const temp = document.createElement('div');
+                    temp.innerHTML = buildQuestionCardHTML(activeQuestions[arrayIndex], arrayIndex + 1);
+                    const newCard = temp.firstElementChild;
+                    cardEl.replaceWith(newCard);
+                    renderMath(newCard);
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'single' ? 'all' : 'single';
+            document.getElementById('toggleViewBtn').textContent =
+                viewMode === 'single' ? 'عرض جميع الأسئلة' : 'عرض سؤال تلو الآخر';
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleNavigator() {
+            const panel = document.getElementById('navigatorPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            grid.innerHTML = activeQuestions.map((q, idx) => {
+                const isAnswered = userAnswers[q.id] !== undefined;
+                const isCurrent = viewMode === 'single' && idx === currentIndex;
+                let classes = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+                if (isAnswered) {
+                    classes += 'bg-[#1e3a8a] text-white border-[#1e3a8a] ';
+                } else {
+                    classes += 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 ';
+                }
+                if (isCurrent) {
+                    classes += 'ring-2 ring-amber-400 ring-offset-1 ';
+                }
+                return `<button type="button" onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            if (viewMode === 'single') {
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const el = document.getElementById(`q-card-${idx + 1}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+            document.getElementById('navigatorPanel').classList.add('hidden');
+        }
+
+        function updateProgressUI() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answeredCount').textContent = answered;
+            const pct = (answered / activeQuestions.length) * 100;
+            document.getElementById('progressBarFill').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 6. SUBMISSION & RESULTS
+        // =========================================================================
+        function requestSubmitExam() {
+            const answered = Object.keys(userAnswers).length;
+            const unanswered = activeQuestions.length - answered;
+            const msgEl = document.getElementById('confirmModalMessage');
+
+            if (unanswered > 0) {
+                msgEl.innerHTML = `لقد أجبت عن <strong>${answered}</strong> سؤالاً من أصل 60، ولا يزال هناك <strong class="text-[#dc2626]">${unanswered}</strong> سؤالاً بدون إجابة. هل أنت متأكد من رغبتك في إنهاء الاختبار الآن وعرض النتيجة؟`;
+            } else {
+                msgEl.innerHTML = `لقد أجبت عن جميع الأسئلة (60 / 60). هل تريد إنهاء الاختبار الآن وعرض النتيجة النهائية؟`;
+            }
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmSubmitExam() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('examToolbar').classList.add('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            calculateAndDisplayResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateAndDisplayResults() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            const sectionStats = {};
+            SECTIONS.forEach(s => {
+                sectionStats[s.id] = { name: s.name, total: 0, correct: 0 };
+            });
+
+            activeQuestions.forEach(q => {
+                sectionStats[q.section].total++;
+                const ans = userAnswers[q.id];
+                if (ans === undefined) {
+                    skippedCount++;
+                } else if (ans === q.correct) {
+                    correctCount++;
+                    sectionStats[q.section].correct++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / activeQuestions.length) * 100);
+
+            // Header styling & grade status
+            const banner = document.getElementById('resultHeaderBanner');
+            const badge = document.getElementById('gradeBadge');
+            if (percentage >= 85) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-emerald-800 to-[#059669] text-center';
+                badge.textContent = 'ممتاز — أداء رائع جداً!';
+            } else if (percentage >= 60) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-[#0f172a] to-[#1e3a8a] text-center';
+                badge.textContent = 'ناجح — مستوى جيد جداً';
+            } else {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-slate-800 to-[#dc2626] text-center';
+                badge.textContent = 'يحتاج إلى مراجعة إضافية (علامة النجاح 60%)';
+            }
+
+            document.getElementById('scoreValue').textContent = correctCount;
+            document.getElementById('percentageText').textContent = `النسبة المئوية: ${percentage}%`;
+            document.getElementById('timeSpentText').textContent = `الوقت المستغرق: ${formatDuration(secondsElapsed)}`;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statSkipped').textContent = skippedCount;
+
+            // Chapter breakdown bars
+            const breakdownEl = document.getElementById('chapterBreakdown');
+            breakdownEl.innerHTML = SECTIONS.map(s => {
+                const st = sectionStats[s.id];
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                const barColor = pct >= 75 ? 'bg-[#059669]' : pct >= 50 ? 'bg-[#1e3a8a]' : 'bg-[#dc2626]';
+                return `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                            <span>${st.name}</span>
+                            <span dir="ltr">${st.correct} / ${st.total} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 7. SOLUTIONS & EXPLANATIONS VIEW
+        // =========================================================================
+        function revealSolutions() {
+            const sec = document.getElementById('solutionsSection');
+            sec.classList.remove('hidden');
+            filterSolutions('all');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function filterSolutions(filterType) {
+            // Update active filter pill styling
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white transition';
+                } else {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+
+            const container = document.getElementById('solutionsContainer');
+            const filtered = activeQuestions.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+                const ans = userAnswers[q.id];
+                if (filterType === 'correct') return ans === q.correct;
+                if (filterType === 'wrong') return ans !== undefined && ans !== q.correct;
+                if (filterType === 'skipped') return ans === undefined;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 font-semibold">
+                        لا توجد أسئلة ضمن هذا التصنيف.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ q, num }) => {
+                const ans = userAnswers[q.id];
+                const isCorrect = ans === q.correct;
+                const isSkipped = ans === undefined;
+
+                let statusBadge = '';
+                if (isCorrect) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-[#059669]">✓ إجابة صحيحة</span>`;
+                } else if (isSkipped) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200 text-slate-700">• لم يتم الحل</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-[#dc2626]">✕ إجابة خاطئة</span>`;
+                }
+
+                const optionsHTML = q.options.map((optText, idx) => {
+                    const isRightOpt = idx === q.correct;
+                    const isUserWrongOpt = idx === ans && ans !== q.correct;
+
+                    let boxClass = 'border-slate-200 bg-white text-slate-700';
+                    let letterClass = 'border-slate-300 bg-slate-50 text-slate-600';
+                    let tag = '';
+
+                    if (isRightOpt) {
+                        boxClass = 'border-[#059669] bg-emerald-50 text-emerald-950';
+                        letterClass = 'border-[#059669] bg-[#059669] text-white';
+                        tag = `<span class="text-xs font-bold text-[#059669] shrink-0">الإجابة الصحيحة</span>`;
+                    } else if (isUserWrongOpt) {
+                        boxClass = 'border-[#dc2626] bg-red-50 text-red-950';
+                        letterClass = 'border-[#dc2626] bg-[#dc2626] text-white';
+                        tag = `<span class="text-xs font-bold text-[#dc2626] shrink-0">إجابتك</span>`;
+                    }
+
+                    return `
+                        <div class="p-3 rounded-xl border-2 ${boxClass} flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-md border ${letterClass} flex items-center justify-center font-bold text-xs shrink-0">
+                                ${LETTERS[idx]}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium flex-1 leading-relaxed">${optText}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] text-white text-xs font-bold">السؤال ${num}</span>
+                                <span class="text-xs text-slate-500 font-semibold">${getSectionName(q.section)}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="text-slate-900 text-base font-bold leading-loose">
+                            ${q.text}
+                        </div>
+
+                        <div class="space-y-2">
+                            ${optionsHTML}
+                        </div>
+
+                        <div class="mt-3 p-4 rounded-xl bg-slate-50 border-r-4 border-[#1e3a8a] text-sm text-slate-800 leading-loose">
+                            <div class="font-extrabold text-[#1e3a8a] mb-1">الشرح والحل التفصيلي:</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            renderMath(container);
+        }
+
+        function retakeExam() {
+            clearInterval(timerInterval);
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial KaTeX pass on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMath(document.body);
+        });
+    </script>
+</body>
+</html>
